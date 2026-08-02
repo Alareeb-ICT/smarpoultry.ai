@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router"; // 1️⃣ استيراد Link للتنقل
+import { Menu, X } from "lucide-react";
 import logo from "../../assets/logo.png.png";
 import { useLanguage } from "@/i18n/useLanguage";
 
@@ -14,6 +15,7 @@ export function SiteHeader() {
 
   // 2️⃣ إضافة حالة التحكم في فتح/إغلاق الـ Modal
   const [isDemoOpen, setIsDemoOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -26,10 +28,10 @@ export function SiteHeader() {
   const nav = [
     { label: t("header.home"), to: "/", hash: "top" },
     { label: t("header.solutions"), to: "/solutions" },
-    { label: t("header.caseStudies"), to: "/", hash: "casestudies" },
-    { label: t("header.pricing"), to: "/", hash: "pricing" },
-    { label: t("header.contact"), to: "/", hash: "contact" },
+    { label: t("header.pricing"), to: "/pricing" },
+    { label: t("header.contact"), to: "/contact" },
   ];
+
 
   return (
     <>
