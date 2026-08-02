@@ -1016,5 +1016,242 @@
       "primary": "Book Enterprise Pilot",
       "secondary": "Request Demo"
     }
+  },
+  "pricing": {
+    "hero": {
+      "badge": "Enterprise Pricing",
+      "title": "Pricing That Grows With Your Farm",
+      "subtitle": "Smart Poultry is delivered as an annual enterprise subscription priced per poultry house. As your operation expands, your per-house rate goes down — so scale always works in your favour.",
+      "primary": "Request Proposal",
+      "secondary": "Book a Demo"
+    },
+    "plans": {
+      "eyebrow": "Subscription Plans",
+      "title": "Annual Enterprise Subscriptions",
+      "subtitle": "Every plan includes the full Smart Poultry platform. The only difference is scale — and the larger your operation, the lower your per-house investment.",
+      "perHouse": "Per House / Year",
+      "currency": "SAR",
+      "cta": "Request Proposal",
+      "featuresTitle": "Included in this plan",
+      "items": {
+        "starter": {
+          "name": "Starter Farm",
+          "tag": "",
+          "desc": "For farms operating up to 20 poultry houses.",
+          "price": "1,600",
+          "houses": "Up to 20 houses"
+        },
+        "growth": {
+          "name": "Growth Enterprise",
+          "tag": "Most Popular",
+          "desc": "For farms operating between 20 and 50 poultry houses.",
+          "price": "1,400",
+          "houses": "20 – 50 houses"
+        },
+        "scale": {
+          "name": "Enterprise Scale",
+          "tag": "Best Value",
+          "desc": "For integrators operating more than 50 poultry houses.",
+          "price": "1,200",
+          "houses": "50+ houses"
+        }
+      },
+      "features": [
+        "AI Platform",
+        "Executive Dashboard",
+        "Mobile Access",
+        "AI Insights",
+        "Alerts",
+        "Cloud Platform",
+        "Continuous Updates",
+        "Enterprise Support",
+        "ERP Ready"
+      ]
+    },
+    "infra": {
+      "eyebrow": "Infrastructure",
+      "title": "Hardware & On-Site Infrastructure Is Priced Separately",
+      "desc": "Your software subscription covers the Smart Poultry platform — not the physical infrastructure required to instrument a poultry house. Infrastructure is scoped and quoted after an on-site readiness assessment by our engineering team.",
+      "estimateLabel": "Estimated infrastructure investment",
+      "estimateValue": "≈ SAR 30,000",
+      "estimateUnit": "per poultry house",
+      "factorsTitle": "Final infrastructure pricing depends on",
+      "factors": [
+        "Farm readiness",
+        "Existing automation",
+        "Electrical systems",
+        "Network infrastructure",
+        "Equipment requirements",
+        "Installation scope"
+      ],
+      "cta": "Request Site Assessment",
+      "note": "Assessment reports include a per-house bill of materials, installation plan and phased rollout timeline."
+    },
+    "included": {
+      "eyebrow": "Always Included",
+      "title": "Included in Every Subscription",
+      "subtitle": "No tiers on capability. Every farm on Smart Poultry runs the same enterprise-grade platform.",
+      "items": [
+        {
+          "t": "AI Platform",
+          "d": "Predictive models for growth, FCR, mortality and environment."
+        },
+        {
+          "t": "Cloud Hosting",
+          "d": "Managed, redundant cloud infrastructure with continuous monitoring."
+        },
+        {
+          "t": "Dashboard Access",
+          "d": "Unlimited operational dashboards for your teams."
+        },
+        {
+          "t": "Executive Reporting",
+          "d": "Power BI executive reporting across every house and flock."
+        },
+        {
+          "t": "Software Updates",
+          "d": "Continuous feature delivery at no additional cost."
+        },
+        {
+          "t": "Security Updates",
+          "d": "Ongoing hardening, patching and compliance maintenance."
+        },
+        {
+          "t": "API Access",
+          "d": "REST APIs for ERP, BI and third-party integration."
+        },
+        {
+          "t": "Technical Support",
+          "d": "Enterprise support with defined response commitments."
+        },
+        {
+          "t": "Mobile Application",
+          "d": "Field-ready mobile access for supervisors and managers."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Pricing Questions",
+      "items": [
+        {
+          "q": "Does pricing include hardware?",
+          "a": "No. The annual subscription covers the Smart Poultry software platform only. Sensors, gateways, cameras, cabling and installation are quoted separately after a site readiness assessment — typically around SAR 30,000 per poultry house."
+        },
+        {
+          "q": "Can I start with a small number of houses?",
+          "a": "Yes. Most enterprise customers begin with a pilot of 2–5 houses to validate outcomes, then roll out across the rest of the operation on the same commercial terms."
+        },
+        {
+          "q": "Can I upgrade later?",
+          "a": "Yes. Pricing tiers are based on the number of connected houses. As you cross 20 or 50 houses, your per-house rate automatically moves to the better tier at renewal."
+        },
+        {
+          "q": "Is ERP integration supported?",
+          "a": "Yes. Every subscription is ERP ready, with REST APIs and connectors for SAP, Microsoft Dynamics, Oracle and Power BI."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ready to Modernize Your Poultry Operations?",
+      "subtitle": "Share your farm profile and our enterprise team will prepare a tailored proposal covering subscription, infrastructure and rollout.",
+      "primary": "Request Your Enterprise Proposal",
+      "secondary": "Talk to Sales"
+    }
+  },
+  "contact": {
+    "hero": {
+      "badge": "Contact Us",
+      "title": "Let's Build Smarter Poultry Operations Together",
+      "subtitle": "Talk to the Smart Poultry enterprise team about digitising your farms — from a single pilot house to a fully connected integrated operation.",
+      "primary": "Book a Demo",
+      "secondary": "Contact Sales"
+    },
+    "info": {
+      "eyebrow": "Company Information",
+      "title": "Alareeb ICT — Smart Poultry Division",
+      "subtitle": "Enterprise poultry intelligence, engineered and supported from Saudi Arabia.",
+      "company": "Company Name",
+      "companyValue": "Alareeb ICT",
+      "division": "Division",
+      "divisionValue": "Smart Poultry Division",
+      "office": "Office Location",
+      "officeValue": "Riyadh, Kingdom of Saudi Arabia",
+      "phone": "Phone",
+      "phoneValue": "+966 11 000 0000",
+      "email": "General Email",
+      "emailValue": "info@alareeb.com",
+      "sales": "Sales Email",
+      "salesValue": "sales@alareeb.com",
+      "support": "Support Email",
+      "supportValue": "support@alareeb.com",
+      "website": "Website",
+      "websiteValue": "www.alareeb.com",
+      "hours": "Working Hours",
+      "hoursValue": "Sunday – Thursday, 9:00 – 18:00 (AST)",
+      "social": "Follow Smart Poultry"
+    },
+    "form": {
+      "eyebrow": "Enterprise Enquiry",
+      "title": "Enterprise Contact Form",
+      "subtitle": "Tell us about your operation and the right specialist will respond within one business day.",
+      "fullName": "Full Name",
+      "company": "Company",
+      "jobTitle": "Job Title",
+      "email": "Work Email",
+      "phone": "Phone",
+      "country": "Country",
+      "farmName": "Farm Name",
+      "farmType": "Farm Type",
+      "farmTypePlaceholder": "Select farm type",
+      "farmTypes": {
+        "broilers": "Broilers",
+        "layers": "Layers",
+        "parentStock": "Parent Stock",
+        "hatchery": "Hatchery"
+      },
+      "houses": "Number of Poultry Houses",
+      "housesPlaceholder": "Select range",
+      "message": "Message",
+      "messagePlaceholder": "Tell us about your operation, current systems and objectives.",
+      "demoCheckbox": "I would like a live demonstration.",
+      "submit": "Request Consultation",
+      "submitting": "Sending…",
+      "successTitle": "Thank you — your request is in.",
+      "successBody": "A Smart Poultry enterprise specialist will contact you within one business day.",
+      "successReset": "Send another enquiry",
+      "required": "Required"
+    },
+    "why": {
+      "eyebrow": "Why Contact Us",
+      "title": "Three Ways to Start",
+      "items": [
+        {
+          "t": "Book a Live Demo",
+          "d": "A guided walkthrough of the platform using real poultry operating scenarios and dashboards."
+        },
+        {
+          "t": "Technical Consultation",
+          "d": "Architecture, connectivity and integration review with our engineering team."
+        },
+        {
+          "t": "Enterprise Pilot Project",
+          "d": "A scoped pilot across selected houses with measurable KPIs before full rollout."
+        }
+      ]
+    },
+    "map": {
+      "eyebrow": "Visit Us",
+      "title": "Our Office",
+      "subtitle": "Alareeb ICT — Smart Poultry Division, Riyadh, Kingdom of Saudi Arabia.",
+      "placeholder": "Interactive map coming soon",
+      "cta": "Get Directions"
+    },
+    "cta": {
+      "title": "Ready to Transform Every Poultry Decision?",
+      "subtitle": "Our specialists work with integrators, producers and investors to turn farm data into measurable profitability.",
+      "primary": "Talk to Our Experts",
+      "secondary": "View Pricing"
+    }
   }
 }
