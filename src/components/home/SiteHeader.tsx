@@ -59,6 +59,12 @@ export function SiteHeader() {
                 key={item.label}
                 to={item.to}
                 hash={item.hash}
+                activeOptions={{ exact: item.to === "/" }}
+                activeProps={{
+                  className: scrolled
+                    ? "text-brand font-semibold"
+                    : "text-white font-semibold",
+                }}
                 className={`text-sm font-medium transition-colors ${
                   scrolled
                     ? "text-foreground/70 hover:text-brand"
@@ -69,6 +75,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
+
 
           {/* Right Side */}
           <div className="flex items-center gap-3">
