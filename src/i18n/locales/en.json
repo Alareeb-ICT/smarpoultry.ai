@@ -5,7 +5,8 @@
     "caseStudies": "Case Studies",
     "pricing": "Pricing",
     "contact": "Contact Us",
-    "demo": "Request a Demo"
+    "demo": "Request a Demo",
+    "successStories": "Success Stories"
   },
   "hero": {
     "badge": "Enterprise SaaS · Built by Alareeb ICT",
@@ -1252,6 +1253,346 @@
       "subtitle": "Our specialists work with integrators, producers and investors to turn farm data into measurable profitability.",
       "primary": "Talk to Our Experts",
       "secondary": "View Pricing"
+    }
+  },
+  "successStories": {
+    "hero": {
+      "badge": "Real Enterprise Deployment",
+      "title": "Proven in Real Poultry Operations",
+      "subtitle": "Discover how Smart Poultry has been successfully deployed in commercial poultry farms, delivering connected monitoring, AI-powered insights, and operational visibility.",
+      "primary": "View Deployment",
+      "secondary": "Request a Demo",
+      "collage": {
+        "a": "Poultry house exterior",
+        "b": "LoRaWAN base station",
+        "c": "Sensor installation",
+        "d": "Bird weight scale",
+        "e": "Control panel"
+      },
+      "placeholder": "Deployment photo"
+    },
+    "customer": {
+      "eyebrow": "Customer Profile",
+      "title": "A commercial poultry producer operating at regional scale",
+      "subtitle": "Smart Poultry was deployed across active production farms, not a laboratory pilot.",
+      "items": {
+        "customer": {
+          "label": "Customer",
+          "value": "CAAPP"
+        },
+        "arabicName": {
+          "label": "Legal Name",
+          "value": "الجمعية التعاونية لمنتجي الدواجن بمنطقة عسير"
+        },
+        "country": {
+          "label": "Country",
+          "value": "Saudi Arabia"
+        },
+        "industry": {
+          "label": "Industry",
+          "value": "Commercial Poultry Production"
+        },
+        "status": {
+          "label": "Deployment Status",
+          "value": "Successfully Operational"
+        },
+        "type": {
+          "label": "Deployment Type",
+          "value": "Enterprise Smart Poultry Platform"
+        }
+      }
+    },
+    "deployment": {
+      "eyebrow": "Deployment Overview",
+      "title": "Two farms. Sixteen connected poultry houses.",
+      "subtitle": "A staged rollout that moved from first farm to full operational coverage without disrupting production.",
+      "farms": {
+        "caapp3": {
+          "name": "CAAPP 3",
+          "houses": "10",
+          "label": "Poultry Houses",
+          "note": "First operational rollout"
+        },
+        "caapp7": {
+          "name": "CAAPP 7",
+          "houses": "6",
+          "label": "Poultry Houses",
+          "note": "Expansion phase"
+        }
+      },
+      "total": {
+        "value": "16",
+        "label": "Total Connected Houses",
+        "note": "All live on one platform"
+      }
+    },
+    "infrastructure": {
+      "eyebrow": "Infrastructure Deployed",
+      "title": "What was installed on the ground",
+      "subtitle": "Enterprise-grade sensing inside every house, plus farm-level monitoring and long-range connectivity.",
+      "houseTitle": "Inside every poultry house",
+      "houseNote": "Replicated identically across all 16 houses",
+      "farmTitle": "Farm level",
+      "farmNote": "Shared infrastructure serving the whole site",
+      "house": {
+        "th": {
+          "qty": "2 ×",
+          "name": "Temperature & Humidity Sensors",
+          "desc": "Continuous climate readings from two zones per house."
+        },
+        "co2": {
+          "qty": "2 ×",
+          "name": "CO₂ Sensors",
+          "desc": "Air quality tracking to protect bird performance."
+        },
+        "water": {
+          "qty": "1 ×",
+          "name": "Water Flow Meter",
+          "desc": "Live consumption as an early welfare indicator."
+        },
+        "weight": {
+          "qty": "1 ×",
+          "name": "Bird Weight Scale",
+          "desc": "Automatic growth curve capture without manual sampling."
+        },
+        "silo": {
+          "qty": "1 ×",
+          "name": "Feed Silo Sensor",
+          "desc": "Feed level visibility and consumption trends."
+        }
+      },
+      "farm": {
+        "tank": {
+          "qty": "",
+          "name": "Water Tank Sensor",
+          "desc": "Site-wide water reserve monitoring."
+        },
+        "diesel": {
+          "qty": "",
+          "name": "Diesel Tank Sensor",
+          "desc": "Backup fuel levels tracked continuously."
+        },
+        "outdoor": {
+          "qty": "",
+          "name": "Outdoor Temperature & Humidity Sensor",
+          "desc": "External conditions for climate context."
+        },
+        "lorawan": {
+          "qty": "",
+          "name": "LoRaWAN Base Station",
+          "desc": "Long-range, low-power coverage for the entire site."
+        }
+      }
+    },
+    "architecture": {
+      "eyebrow": "Deployment Architecture",
+      "title": "From sensor signal to executive decision",
+      "subtitle": "Every reading travels the same governed path — field to cloud to boardroom.",
+      "layers": {
+        "sensors": {
+          "name": "Sensor Layer",
+          "desc": "Climate, CO₂, water, feed and weight sensors in every house."
+        },
+        "lorawan": {
+          "name": "LoRaWAN Network",
+          "desc": "Low-power long-range transport across the whole farm."
+        },
+        "base": {
+          "name": "Base Station",
+          "desc": "On-site gateway aggregating and forwarding traffic."
+        },
+        "cloud": {
+          "name": "Cloud Platform",
+          "desc": "Secure ingestion, storage and normalization."
+        },
+        "ai": {
+          "name": "AI Engine",
+          "desc": "Pattern detection, anomaly alerts and predictive signals."
+        },
+        "bi": {
+          "name": "Power BI",
+          "desc": "Operational and executive reporting layer."
+        },
+        "managers": {
+          "name": "Farm Managers",
+          "desc": "Daily operational visibility and real-time alerts."
+        },
+        "executives": {
+          "name": "Executives",
+          "desc": "Portfolio-level performance across all houses."
+        }
+      }
+    },
+    "gallery": {
+      "eyebrow": "Installation Gallery",
+      "title": "Inside the installation",
+      "subtitle": "Photography from the live deployment across CAAPP 3 and CAAPP 7.",
+      "all": "All",
+      "placeholder": "Photo coming soon",
+      "categories": {
+        "houses": "Poultry Houses",
+        "sensors": "Sensors",
+        "gateways": "Gateways",
+        "scale": "Weight Scale",
+        "panels": "Control Panels",
+        "team": "Installation Team",
+        "commissioning": "Commissioning"
+      }
+    },
+    "connected": {
+      "eyebrow": "What Was Connected",
+      "title": "Every critical asset on one platform",
+      "subtitle": "Each stream feeds the same operational data model.",
+      "items": {
+        "climate": {
+          "name": "Climate Monitoring",
+          "desc": "Temperature and humidity per zone, per house."
+        },
+        "co2": {
+          "name": "CO₂ Monitoring",
+          "desc": "Continuous air quality tracking."
+        },
+        "water": {
+          "name": "Water Consumption",
+          "desc": "Flow metering at house level."
+        },
+        "feed": {
+          "name": "Feed Monitoring",
+          "desc": "Silo levels and consumption trends."
+        },
+        "weight": {
+          "name": "Bird Weight",
+          "desc": "Automated growth tracking."
+        },
+        "tanks": {
+          "name": "Tank Monitoring",
+          "desc": "Water and diesel reserves."
+        },
+        "weather": {
+          "name": "Outdoor Weather",
+          "desc": "External climate context."
+        },
+        "bi": {
+          "name": "Power BI",
+          "desc": "Executive and operational reporting."
+        },
+        "mobile": {
+          "name": "Mobile Dashboard",
+          "desc": "Farm visibility from anywhere."
+        },
+        "ai": {
+          "name": "AI Analytics",
+          "desc": "Structured, AI-ready data foundation."
+        }
+      }
+    },
+    "benefits": {
+      "eyebrow": "Operational Benefits",
+      "title": "What changed for the operation",
+      "subtitle": "Achievements delivered by the deployment itself — no estimated figures.",
+      "items": {
+        "visibility": {
+          "name": "Centralized Farm Visibility",
+          "desc": "All 16 houses across two farms in a single operational view."
+        },
+        "monitoring": {
+          "name": "Continuous Environmental Monitoring",
+          "desc": "Climate and air quality tracked around the clock."
+        },
+        "alerts": {
+          "name": "Real-Time Alerts",
+          "desc": "Deviations surfaced the moment they occur."
+        },
+        "remote": {
+          "name": "Remote Farm Monitoring",
+          "desc": "Conditions reviewed without being on site."
+        },
+        "sensors": {
+          "name": "Connected Sensor Infrastructure",
+          "desc": "Standardized sensing replicated across every house."
+        },
+        "dashboards": {
+          "name": "Executive Dashboards",
+          "desc": "Leadership reporting built on live field data."
+        },
+        "aiReady": {
+          "name": "AI-Ready Data Collection",
+          "desc": "Clean, structured histories ready for modelling."
+        },
+        "scalable": {
+          "name": "Scalable Architecture",
+          "desc": "New houses and farms onboard without redesign."
+        }
+      }
+    },
+    "why": {
+      "eyebrow": "Why This Matters",
+      "title": "Evidence, not claims",
+      "subtitle": "This deployment validates Smart Poultry as a production-ready enterprise platform.",
+      "items": {
+        "commercial": {
+          "name": "Commercial Deployment",
+          "desc": "Delivered for a commercial producer, not a demonstration environment."
+        },
+        "operating": {
+          "name": "Real Operating Farms",
+          "desc": "Installed and commissioned inside active production houses."
+        },
+        "scalable": {
+          "name": "Scalable Architecture",
+          "desc": "The same blueprint extends from 16 houses to hundreds."
+        },
+        "enterprise": {
+          "name": "Enterprise Infrastructure",
+          "desc": "LoRaWAN, cloud and BI layers built to enterprise standards."
+        },
+        "ecosystem": {
+          "name": "AI-Ready Ecosystem",
+          "desc": "Continuous structured data enabling predictive intelligence."
+        },
+        "expansion": {
+          "name": "Future Expansion",
+          "desc": "Designed from day one for additional farms and regions."
+        }
+      }
+    },
+    "future": {
+      "eyebrow": "Future Vision",
+      "title": "This is the beginning, not the milestone",
+      "subtitle": "The CAAPP deployment is the first step of a regional enterprise poultry network.",
+      "steps": {
+        "pilot": {
+          "name": "CAAPP Pilot",
+          "desc": "Proof of concept validated in live houses."
+        },
+        "operational": {
+          "name": "Operational Deployment",
+          "desc": "16 houses running on the platform today."
+        },
+        "additional": {
+          "name": "Additional Farms",
+          "desc": "Rollout to further CAAPP sites."
+        },
+        "regional": {
+          "name": "Regional Expansion",
+          "desc": "Producers across the Kingdom and the Gulf."
+        },
+        "network": {
+          "name": "Enterprise Poultry Network",
+          "desc": "A connected intelligence layer for the industry."
+        }
+      },
+      "status": {
+        "done": "Delivered",
+        "active": "In progress",
+        "next": "Planned"
+      }
+    },
+    "cta": {
+      "title": "Ready to Become Our Next Success Story?",
+      "subtitle": "Talk to our enterprise team about a deployment plan for your farms.",
+      "primary": "Book Enterprise Demo",
+      "secondary": "Request Site Assessment"
     }
   }
 }
