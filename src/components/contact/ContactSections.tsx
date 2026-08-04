@@ -16,6 +16,7 @@ import {
   Wrench,
   Rocket,
   LifeBuoy,
+  Facebook,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { DemoModal } from "@/components/home/DemoModal";
@@ -204,7 +205,7 @@ export function ContactMain() {
                   icon={Globe}
                   label={t("contact.info.website")}
                   value={t("contact.info.websiteValue")}
-                  href="https://www.alareeb.com"
+                  href="https://smartpoultry.ai"
                 />
                 <InfoRow
                   icon={Clock}
@@ -219,7 +220,7 @@ export function ContactMain() {
                 </div>
                 <div className="mt-4 flex items-center gap-3">
                   <a
-                    href="https://www.linkedin.com"
+                    href="https://www.linkedin.com/company/smartpoultryai"
                     target="_blank"
                     rel="noreferrer"
                     aria-label="LinkedIn"
@@ -228,16 +229,16 @@ export function ContactMain() {
                     <Linkedin className="h-4.5 w-4.5" />
                   </a>
                   <a
-                    href="https://www.youtube.com"
+                    href="https://www.facebook.com/profile.php?id=61592420902783"
                     target="_blank"
                     rel="noreferrer"
-                    aria-label="YouTube"
+                    aria-label="Facebook"
                     className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-primary-foreground"
                   >
-                    <Youtube className="h-4.5 w-4.5" />
+                    <Facebook className="h-4.5 w-4.5" />
                   </a>
                   <a
-                    href="https://x.com"
+                    href="https://x.com/SmartPoultryAi"
                     target="_blank"
                     rel="noreferrer"
                     aria-label="X"

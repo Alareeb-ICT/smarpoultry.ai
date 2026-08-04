@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Linkedin, Facebook, Twitter } from "lucide-react";
 
 const columnKeys = ["platform", "solutions", "company", "resources"] as const;
 const linkKeysByColumn = {
@@ -10,6 +11,25 @@ const linkKeysByColumn = {
 
 export function SiteFooter() {
   const { t } = useTranslation();
+
+  const socialLinks = [
+    {
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/company/smartpoultryai",
+      icon: Linkedin,
+    },
+    {
+      name: "Facebook",
+      url: "https://www.facebook.com/profile.php?id=61592420902783",
+      icon: Facebook,
+    },
+    {
+      name: "X",
+      url: "https://x.com/SmartPoultryAi",
+      icon: Twitter,
+    },
+  ];
+
   return (
     <footer className="bg-brand-deep py-16 text-white/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -31,7 +51,27 @@ export function SiteFooter() {
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
               {t("footer.tagline")}
             </p>
+
+            {/* Social Media Links */}
+            <div className="mt-6 flex items-center gap-3">
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={social.name}
+                    className="grid h-10 w-10 place-items-center rounded-xl bg-white/5 text-white/80 transition-colors hover:bg-highlight hover:text-brand-deep"
+                  >
+                    <Icon className="h-4.5 w-4.5" />
+                  </a>
+                );
+              })}
+            </div>
           </div>
+
           {columnKeys.map((col) => (
             <div key={col}>
               <div className="text-xs font-semibold uppercase tracking-widest text-white">
@@ -49,6 +89,7 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
+
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 sm:flex-row">
           <p className="text-xs text-white/50">
             {t("footer.rights", { year: new Date().getFullYear() })}
