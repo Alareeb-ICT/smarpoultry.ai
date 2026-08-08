@@ -215,7 +215,6 @@ function PressureBar() {
                   <Icon className="h-5 w-5 text-brand" strokeWidth={1.8} />
                 </div>
                 <div className="min-w-0">
-                 
                   <span className="block text-sm font-semibold leading-6 text-foreground">
                     {t(`challenge.pressure.items.${p.key}`)}
                   </span>
@@ -244,6 +243,7 @@ function PressureBar() {
 
 export function Challenge() {
   const { t } = useTranslation();
+  const [showMore, setShowMore] = useState(false);
 
   return (
     <section
@@ -281,7 +281,7 @@ export function Challenge() {
 
         <PressureBar />
 
-        {/* Chapter 1 */}
+        {/* Chapter 1 - دائما ظاهر */}
         <div className="mt-24">
           <Chapter
             icon={Settings2}
@@ -314,115 +314,143 @@ export function Challenge() {
           </div>
         </div>
 
-        {/* Chapter 2 */}
-        <div className="mt-24">
-          <Chapter
-            icon={Thermometer}
-            index={2}
-            titleKey="challenge.chapters.environmental.title"
-            subtitleKey="challenge.chapters.environmental.subtitle"
-          />
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <ChallengeCard
-              delay={0}
-              item={{
-                icon: Thermometer,
-                titleKey: "challenge.cards.env.title",
-                descKey: "challenge.cards.env.description",
-                impactKey: "challenge.cards.env.impact",
-              }}
-            />
-            <ChallengeCard
-              delay={120}
-              item={{
-                icon: Droplets,
-                titleKey: "challenge.cards.waste.title",
-                descKey: "challenge.cards.waste.description",
-                impactKey: "challenge.cards.waste.impact",
-              }}
-            />
-          </div>
-        </div>
-
-        {/* Chapter 3 */}
-        <div className="mt-24">
-          <Chapter
-            icon={Brain}
-            index={3}
-            titleKey="challenge.chapters.decision.title"
-            subtitleKey="challenge.chapters.decision.subtitle"
-          />
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <ChallengeCard
-              delay={0}
-              item={{
-                icon: Eye,
-                titleKey: "challenge.cards.visibility.title",
-                descKey: "challenge.cards.visibility.description",
-                impactKey: "challenge.cards.visibility.impact",
-              }}
-            />
-            <ChallengeCard
-              delay={120}
-              item={{
-                icon: AlertTriangle,
-                titleKey: "challenge.cards.detection.title",
-                descKey: "challenge.cards.detection.description",
-                impactKey: "challenge.cards.detection.impact",
-              }}
-            />
-          </div>
-        </div>
-
-        {/* Business consequences */}
-        <Reveal className="mt-24">
-          <div className="overflow-hidden rounded-[2rem] border border-border/70 bg-card/60 px-8 py-14 backdrop-blur-md sm:px-14">
-            <div className="mx-auto max-w-3xl text-center">
-              <h3 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                {t("challenge.consequences.title")}
-              </h3>
-              <p className="mx-auto mt-5 text-lg leading-8 text-muted-foreground">
-                {t("challenge.consequences.description")}
-              </p>
+        {/* الجزء القابل للتوسيع والإغلاق بأنيميشن سلس */}
+        <div
+          className={`grid transition-[grid-template-rows,opacity] duration-700 ease-in-out ${
+            showMore
+              ? "grid-rows-[1fr] opacity-100"
+              : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="overflow-hidden">
+            {/* Chapter 2 */}
+            <div className="mt-24">
+              <Chapter
+                icon={Thermometer}
+                index={2}
+                titleKey="challenge.chapters.environmental.title"
+                subtitleKey="challenge.chapters.environmental.subtitle"
+              />
+              <div className="mt-8 grid gap-8 md:grid-cols-2">
+                <ChallengeCard
+                  delay={0}
+                  item={{
+                    icon: Thermometer,
+                    titleKey: "challenge.cards.env.title",
+                    descKey: "challenge.cards.env.description",
+                    impactKey: "challenge.cards.env.impact",
+                  }}
+                />
+                <ChallengeCard
+                  delay={120}
+                  item={{
+                    icon: Droplets,
+                    titleKey: "challenge.cards.waste.title",
+                    descKey: "challenge.cards.waste.description",
+                    impactKey: "challenge.cards.waste.impact",
+                  }}
+                />
+              </div>
             </div>
 
-            <div className="mx-auto mt-12 flex max-w-3xl flex-col items-center gap-4">
-              {["step1", "step2", "step3"].map((step, i) => (
-                <div key={step} className="flex w-full flex-col items-center gap-4">
-                  <div
-                    className={`w-full rounded-2xl border px-6 py-5 text-center text-base font-semibold backdrop-blur-md ${
-                      i === 2
-                        ? "border-brand/40 bg-brand-soft/70 text-foreground"
-                        : "border-border/70 bg-background/60 text-muted-foreground"
-                    }`}
-                  >
-                    {t(`challenge.consequences.${step}`)}
-                  </div>
-                  {i < 2 ? (
-                    <ArrowDown className="h-5 w-5 text-brand/60" />
-                  ) : null}
+            {/* Chapter 3 */}
+            <div className="mt-24">
+              <Chapter
+                icon={Brain}
+                index={3}
+                titleKey="challenge.chapters.decision.title"
+                subtitleKey="challenge.chapters.decision.subtitle"
+              />
+              <div className="mt-8 grid gap-8 md:grid-cols-2">
+                <ChallengeCard
+                  delay={0}
+                  item={{
+                    icon: Eye,
+                    titleKey: "challenge.cards.visibility.title",
+                    descKey: "challenge.cards.visibility.description",
+                    impactKey: "challenge.cards.visibility.impact",
+                  }}
+                />
+                <ChallengeCard
+                  delay={120}
+                  item={{
+                    icon: AlertTriangle,
+                    titleKey: "challenge.cards.detection.title",
+                    descKey: "challenge.cards.detection.description",
+                    impactKey: "challenge.cards.detection.impact",
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Business consequences */}
+            <Reveal className="mt-24">
+              <div className="overflow-hidden rounded-[2rem] border border-border/70 bg-card/60 px-8 py-14 backdrop-blur-md sm:px-14">
+                <div className="mx-auto max-w-3xl text-center">
+                  <h3 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                    {t("challenge.consequences.title")}
+                  </h3>
+                  <p className="mx-auto mt-5 text-lg leading-8 text-muted-foreground">
+                    {t("challenge.consequences.description")}
+                  </p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
 
-        {/* Transition */}
-        <Reveal className="mt-20">
-          <div className="rounded-[2rem] border border-brand/25 bg-brand-soft/70 px-8 py-16 text-center backdrop-blur-md sm:px-16">
-            <h3 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {t("challenge.transition.title")}
-            </h3>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-              {t("challenge.transition.description")}
-            </p>
-            <div className="mt-10 flex justify-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-brand/30 bg-background/70">
-                <ChevronDown className="h-6 w-6 animate-bounce text-brand" />
-              </span>
-            </div>
+                <div className="mx-auto mt-12 flex max-w-3xl flex-col items-center gap-4">
+                  {["step1", "step2", "step3"].map((step, i) => (
+                    <div key={step} className="flex w-full flex-col items-center gap-4">
+                      <div
+                        className={`w-full rounded-2xl border px-6 py-5 text-center text-base font-semibold backdrop-blur-md ${
+                          i === 2
+                            ? "border-brand/40 bg-brand-soft/70 text-foreground"
+                            : "border-border/70 bg-background/60 text-muted-foreground"
+                        }`}
+                      >
+                        {t(`challenge.consequences.${step}`)}
+                      </div>
+                      {i < 2 ? (
+                        <ArrowDown className="h-5 w-5 text-brand/60" />
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Transition */}
+            <Reveal className="mt-20">
+              <div className="rounded-[2rem] border border-brand/25 bg-brand-soft/70 px-8 py-16 text-center backdrop-blur-md sm:px-16">
+                <h3 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                  {t("challenge.transition.title")}
+                </h3>
+                <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
+                  {t("challenge.transition.description")}
+                </p>
+                <div className="mt-10 flex justify-center">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-brand/30 bg-background/70">
+                    <ChevronDown className="h-6 w-6 animate-bounce text-brand" />
+                  </span>
+                </div>
+              </div>
+            </Reveal>
           </div>
-        </Reveal>
+        </div>
+
+        {/* زر التوسيع والإغلاق */}
+        <div className="mt-12 text-center">
+          <button
+            onClick={() => setShowMore(!showMore)}
+            className="group inline-flex items-center gap-3 rounded-full border border-brand/30 bg-card/80 px-8 py-3.5 text-base font-semibold text-foreground shadow-sm backdrop-blur-md transition-all hover:bg-brand/10 hover:border-brand/60 active:scale-95"
+          >
+            <span>
+              {showMore ? t("challenge.showLess") : t("challenge.showMore")}
+            </span>
+            <ChevronDown
+              className={`h-5 w-5 text-brand transition-transform duration-300 ${
+                showMore ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+        </div>
       </div>
     </section>
   );

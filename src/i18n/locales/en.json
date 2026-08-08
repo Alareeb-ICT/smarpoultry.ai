@@ -367,6 +367,8 @@
   "challenge": {
     "badge": "Industry Challenges",
     "title": "Why Traditional Poultry Operations Fall Behind",
+    "showMore": "Show More Challenges",
+    "showLess": "Show Less",
     "description": "Modern poultry producers are under constant pressure from rising production costs, labour shortages, environmental variability and fragmented operational data. Together, these challenges reduce profitability, slow decision-making and make it increasingly difficult to scale operations efficiently.",
     "chapterLabel": "Chapter {{number}}",
     "impactLabel": "Business Impact",
