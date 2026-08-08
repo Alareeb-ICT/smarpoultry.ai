@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ChevronDown } from "lucide-react";
 
 const MODULE_KEYS = [
   {
@@ -56,10 +58,16 @@ const CHIP_KEYS = [
 
 export function ModulesGrid() {
   const { t } = useTranslation();
+  const [showMore, setShowMore] = useState(false);
+
+  // أول 3 كروت ظاهرة دائمًا
+  const visibleModules = MODULE_KEYS.slice(0, 3);
+  const hiddenModules = MODULE_KEYS.slice(3);
 
   return (
-    <section id="modules" className="relative bg-muted/40 py-24">
+    <section id="modules" className="relative bg-muted/40 py-18">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
             {t("modules.eyebrow")}
@@ -72,8 +80,9 @@ export function ModulesGrid() {
           </p>
         </div>
 
+        {/* الشبكة الأساسية (تضم أول 3 كروت فقط) */}
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {MODULE_KEYS.map((m) => (
+          {visibleModules.map((m) => (
             <article
               key={m.key}
               className="group relative overflow-hidden rounded-2xl border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-brand/30 hover:shadow-elevated"
@@ -83,7 +92,13 @@ export function ModulesGrid() {
                 className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand/5 transition-transform group-hover:scale-125"
               />
               <div className="relative grid h-12 w-12 place-items-center rounded-xl bg-brand text-highlight">
-                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                >
                   {m.icon}
                 </svg>
               </div>
@@ -102,25 +117,105 @@ export function ModulesGrid() {
                   stroke="currentColor"
                   strokeWidth="2"
                 >
-                  <path d="M5 10h10M11 6l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M5 10h10M11 6l4 4-4 4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </span>
             </article>
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
-          <span className="text-xs uppercase tracking-widest text-muted-foreground">
-            {t("modules.plus")}
-          </span>
-          {CHIP_KEYS.map((key) => (
-            <span
-              key={key}
-              className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground/70"
-            >
-              {t(`modules.chips.${key}`)}
+        {/* زر Show More أسفل أول 3 كروت مباشرة */}
+        <div className="mt-10 text-center">
+          <button
+            onClick={() => setShowMore(!showMore)}
+            className="group inline-flex items-center gap-2 rounded-full border border-brand/30 bg-card px-8 py-3 text-sm font-semibold text-foreground shadow-sm transition-all hover:border-brand/60 hover:bg-brand/10 active:scale-95"
+          >
+            <span>
+              {showMore ? t("modules.showLess") : t("modules.showMore")}
             </span>
-          ))}
+            <ChevronDown
+              className={`h-4 w-4 text-brand transition-transform duration-300 ${
+                showMore ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+        </div>
+
+        {/* باقي الكروت والـ Chips التي تظهر وتختفي بأنيميشن سلس */}
+        <div
+          className={`grid transition-[grid-template-rows,opacity] duration-500 ease-in-out ${
+            showMore
+              ? "grid-rows-[1fr] opacity-100 mt-8"
+              : "grid-rows-[0fr] opacity-0 mt-0"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {hiddenModules.map((m) => (
+                <article
+                  key={m.key}
+                  className="group relative overflow-hidden rounded-2xl border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-brand/30 hover:shadow-elevated"
+                >
+                  <div
+                    aria-hidden
+                    className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand/5 transition-transform group-hover:scale-125"
+                  />
+                  <div className="relative grid h-12 w-12 place-items-center rounded-xl bg-brand text-highlight">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-6 w-6"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    >
+                      {m.icon}
+                    </svg>
+                  </div>
+                  <h3 className="relative mt-5 text-lg font-semibold text-foreground">
+                    {t(`modules.items.${m.key}.title`)}
+                  </h3>
+                  <p className="relative mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {t(`modules.items.${m.key}.desc`)}
+                  </p>
+                  <span className="relative mt-5 inline-flex items-center gap-1 text-sm font-medium text-brand">
+                    {t("modules.learnMore")}
+                    <svg
+                      viewBox="0 0 20 20"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path
+                        d="M5 10h10M11 6l4 4-4 4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </article>
+              ))}
+            </div>
+
+            {/* قسم الـ Chips الإضافية أسفل باقي الكروت */}
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+              <span className="text-xs uppercase tracking-widest text-muted-foreground">
+                {t("modules.plus")}
+              </span>
+              {CHIP_KEYS.map((key) => (
+                <span
+                  key={key}
+                  className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground/70"
+                >
+                  {t(`modules.chips.${key}`)}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

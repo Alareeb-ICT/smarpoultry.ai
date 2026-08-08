@@ -121,6 +121,8 @@
   },
   "modules": {
     "eyebrow": "Platform modules",
+    "showMore": "See More Modules",
+    "showLess": "See Less",
     "title": "One platform. Every layer of your operation",
     "subtitle": "Six integrated pillars — plus the tools you need to run day-to-day work",
     "learnMore": "Learn more",
@@ -165,6 +167,8 @@
   },
   "connectivity": {
     "eyebrow": "Connectivity",
+    "showMore": "See More",
+    "showLess": "See Less",
     "title": "LoRaWAN-first, cloud-native, remote-farm ready",
     "subtitle": "Built for farms where Wi-Fi and cellular can't reach. Signal travels kilometers on low power — with enterprise-grade cloud on the other end",
     "alt": "LoRaWAN connectivity diagram showing IoT sensors, gateway, cloud, and dashboards",

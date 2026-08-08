@@ -11,7 +11,7 @@ export function FinalCTA() {
 
   return (
     <>
-      <section id="cta" className="relative bg-background py-24">
+      <section id="cta" className="relative bg-background py-18">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-[2rem] bg-brand-deep p-10 text-white shadow-elevated lg:p-16">
             <div
