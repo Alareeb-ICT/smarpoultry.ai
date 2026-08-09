@@ -6,7 +6,7 @@ export function Outcomes() {
   const { t } = useTranslation();
 
   return (
-    <section id="outcomes" className="relative overflow-hidden bg-gradient-brand py-24 text-white">
+    <section id="outcomes" className="relative overflow-hidden bg-gradient-brand py-18 text-white">
       <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "var(--gradient-glow)" }} />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">

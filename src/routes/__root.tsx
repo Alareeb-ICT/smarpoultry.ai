@@ -7,13 +7,12 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { I18nextProvider } from "react-i18next";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import i18n from "../i18n/config";
-import { syncClientLanguage } from "../i18n/client";
 
 function NotFoundComponent() {
   return (
@@ -133,6 +132,21 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var saved = localStorage.getItem('sp.lang');
+                  var lang = (saved === 'ar' || saved === 'en') ? saved : 'en';
+                  var dir = lang === 'ar' ? 'rtl' : 'ltr';
+                  document.documentElement.lang = lang;
+                  document.documentElement.dir = dir;
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
         <HeadContent />
       </head>
       <body>
@@ -145,10 +159,19 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    syncClientLanguage();
+    if (i18n.isInitialized) {
+      setIsReady(true);
+    } else {
+      i18n.on("initialized", () => setIsReady(true));
+    }
   }, []);
+
+  if (!isReady) {
+    return <div className="min-h-screen bg-background" />;
+  }
 
   return (
     <I18nextProvider i18n={i18n}>

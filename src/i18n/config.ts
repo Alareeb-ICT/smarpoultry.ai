@@ -17,13 +17,30 @@ export const isRtl = (lang: string): boolean =>
 export const isSupportedLanguage = (lang: string): lang is Language =>
   (SUPPORTED_LANGUAGES as readonly string[]).includes(lang);
 
+// قراءة اللغة المخزنة فوراً قبل تهيئة المكتبة
+const getInitialLanguage = (): Language => {
+  if (typeof window !== "undefined") {
+    try {
+      const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      if (savedLang && isSupportedLanguage(savedLang)) {
+        return savedLang;
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }
+  return DEFAULT_LANGUAGE;
+};
+
+const initialLang = getInitialLanguage();
+
 if (!i18n.isInitialized) {
   void i18n.use(initReactI18next).init({
     resources: {
       en: { translation: en },
       ar: { translation: ar },
     },
-    lng: DEFAULT_LANGUAGE,
+    lng: initialLang,
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: SUPPORTED_LANGUAGES as unknown as string[],
     interpolation: { escapeValue: false },

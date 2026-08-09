@@ -199,4 +199,16 @@
   h1, h2, h3, h4 {
     letter-spacing: -0.02em;
   }
+
+  /* -------------------------------------------------- */
+  /* إصلاح مشكلة تفكك الحروف العربية على آيفون و Safari */
+  /* -------------------------------------------------- */
+  [dir="rtl"], :lang(ar), [lang="ar"] {
+    letter-spacing: normal !important;
+    font-variant-ligatures: common-ligatures contextual;
+  }
+
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 {
+    letter-spacing: normal !important;
+  }
 }

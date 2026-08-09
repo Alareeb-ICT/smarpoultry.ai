@@ -13,7 +13,7 @@
     "titleLead": "Increase Farm Profitability with",
     "titleHighlight": "AI-Powered",
     "titleTail": "Poultry Intelligence",
-    "subtitle": "Smart Poultry connects your farms, equipment, sensors and teams into one intelligent operating platform that helps reduce losses, improve FCR and enable faster operational decisions.",
+    "subtitle": "Smart Poultry connects your farms, equipment, sensors and teams into one intelligent operating platform that helps reduce losses, improve FCR and enable faster operational decisions",
     "ctaDemo": "Request a Demo",
     "ctaExplore": "Explore the platform",
     "chips": {
@@ -46,7 +46,7 @@
   },
   "demoModal": {
     "title": "Request a Demo",
-    "subtitle": "Please fill in the details below and we will schedule a demo for you.",
+    "subtitle": "Please fill in the details below and we will schedule a demo for you",
     "fullName": "Full Name *",
     "fullNamePlaceholder": "Enter your full name",
     "company": "Company / Farm Name *",
@@ -56,11 +56,11 @@
     "email": "Email Address *",
     "emailPlaceholder": "name@company.com",
     "notes": "Additional Notes (Optional)",
-    "notesPlaceholder": "Any specific requirements or notes...",
+    "notesPlaceholder": "Any specific requirements or notes..",
     "submit": "Submit Request",
-    "sending": "Sending...",
+    "sending": "Sending..",
     "successTitle": "Request Sent Successfully!",
-    "successDesc": "Thank you for reaching out. Our team will contact you shortly.",
+    "successDesc": "Thank you for reaching out. Our team will contact you shortly",
     "close": "Close"
   },
   "trustedBy": {
@@ -68,28 +68,28 @@
   },
   "problemSolution": {
     "eyebrow": "Enterprise Operations Platform",
-    "titleLead": "One Platform.",
-    "titleAccent": "Complete Farm Intelligence.",
-    "subtitle": "Smart Poultry connects every operational layer of your poultry farm into one intelligent platform that continuously monitors, analyses, predicts and optimizes production performance.",
+    "titleLead": "One Platform",
+    "titleAccent": "Complete Farm Intelligence",
+    "subtitle": "Smart Poultry connects every operational layer of your poultry farm into one intelligent platform that continuously monitors, analyses, predicts and optimizes production performance",
     "left": {
       "title": "Farm Operations",
-      "subtitle": "Every production cycle generates thousands of operational events. Smart Poultry captures them automatically.",
+      "subtitle": "Every production cycle generates thousands of operational events. Smart Poultry captures them automatically",
       "items": {
         "bird": {
           "title": "Bird Performance",
-          "description": "Monitor flock health, growth rate, mortality, and production performance throughout the production cycle."
+          "description": "Monitor flock health, growth rate, mortality, and production performance throughout the production cycle"
         },
         "env": {
           "title": "Environmental Control",
-          "description": "Track temperature, humidity, CO₂ and ammonia levels in real time to maintain optimal conditions."
+          "description": "Track temperature, humidity, CO₂ and ammonia levels in real time to maintain optimal conditions"
         },
         "feed": {
           "title": "Feed Management",
-          "description": "Measure feed consumption, silo levels and feeding efficiency to optimize FCR and reduce waste."
+          "description": "Measure feed consumption, silo levels and feeding efficiency to optimize FCR and reduce waste"
         },
         "water": {
           "title": "Water Monitoring",
-          "description": "Monitor water consumption patterns and detect abnormal behavior before it impacts production."
+          "description": "Monitor water consumption patterns and detect abnormal behavior before it impacts production"
         }
       }
     },
@@ -106,7 +106,7 @@
     },
     "right": {
       "title": "Cognitive Intelligence Engine",
-      "subtitle": "Transform operational data into intelligent business decisions.",
+      "subtitle": "Transform operational data into intelligent business decisions",
       "items": {
         "iot": "Real-time IoT Monitoring",
         "cv": "Computer Vision Analytics",
@@ -116,39 +116,41 @@
         "opt": "Continuous Performance Optimization"
       },
       "footerTitle": "The Cognitive Enterprise Platform",
-      "footerText": "IoT Sensors + Computer Vision + Artificial Intelligence + Power BI + Automation working together as one connected operating system."
+      "footerText": "IoT Sensors + Computer Vision + Artificial Intelligence + Power BI + Automation working together as one connected operating system"
     }
   },
   "modules": {
     "eyebrow": "Platform modules",
-    "title": "One platform. Every layer of your operation.",
-    "subtitle": "Six integrated pillars — plus the tools you need to run day-to-day work.",
+    "showMore": "See More Modules",
+    "showLess": "See Less",
+    "title": "One platform. Every layer of your operation",
+    "subtitle": "Six integrated pillars — plus the tools you need to run day-to-day work",
     "learnMore": "Learn more",
     "plus": "plus",
     "items": {
       "iot": {
         "title": "IoT Monitoring",
-        "desc": "Real-time telemetry — temperature, humidity, ammonia, CO₂, water and feed — from every house."
+        "desc": "Real-time telemetry — temperature, humidity, ammonia, CO₂, water and feed — from every house"
       },
       "vision": {
         "title": "Computer Vision",
-        "desc": "AI cameras count birds, detect lameness and score flock behavior around the clock."
+        "desc": "AI cameras count birds, detect lameness and score flock behavior around the clock"
       },
       "ai": {
         "title": "AI Insights",
-        "desc": "Predictive models flag mortality risk, feed waste and environmental drift hours before it matters."
+        "desc": "Predictive models flag mortality risk, feed waste and environmental drift hours before it matters"
       },
       "cycle": {
         "title": "Operational Cycle",
-        "desc": "Manage placement, feed programs, vaccination and harvest as one connected cycle timeline."
+        "desc": "Manage placement, feed programs, vaccination and harvest as one connected cycle timeline"
       },
       "operations": {
         "title": "Farm Operations",
-        "desc": "Field workflows, task assignments and mobile reporting for house managers and vets."
+        "desc": "Field workflows, task assignments and mobile reporting for house managers and vets"
       },
       "alerts": {
         "title": "Smart Alerts",
-        "desc": "Multi-channel alerts (SMS, email, in-app) with escalation rules and severity tiers."
+        "desc": "Multi-channel alerts (SMS, email, in-app) with escalation rules and severity tiers"
       }
     },
     "chips": {
@@ -165,25 +167,27 @@
   },
   "connectivity": {
     "eyebrow": "Connectivity",
-    "title": "LoRaWAN-first, cloud-native, remote-farm ready.",
-    "subtitle": "Built for farms where Wi-Fi and cellular can't reach. Signal travels kilometers on low power — with enterprise-grade cloud on the other end.",
+    "showMore": "See More",
+    "showLess": "See Less",
+    "title": "LoRaWAN-first, cloud-native, remote-farm ready",
+    "subtitle": "Built for farms where Wi-Fi and cellular can't reach. Signal travels kilometers on low power — with enterprise-grade cloud on the other end",
     "alt": "LoRaWAN connectivity diagram showing IoT sensors, gateway, cloud, and dashboards",
     "layers": {
       "edge": {
         "title": "Edge",
-        "desc": "IoT sensors + AI cameras deployed inside every house."
+        "desc": "IoT sensors + AI cameras deployed inside every house"
       },
       "network": {
         "title": "Network",
-        "desc": "LoRaWAN gateway aggregates telemetry — kilometers of range, minimal power."
+        "desc": "LoRaWAN gateway aggregates telemetry — kilometers of range, minimal power"
       },
       "cloud": {
         "title": "Cloud",
-        "desc": "Secure ingestion, storage and AI processing on enterprise infrastructure."
+        "desc": "Secure ingestion, storage and AI processing on enterprise infrastructure"
       },
       "apps": {
         "title": "Apps",
-        "desc": "Web dashboards, Power BI reports and mobile alerts for every stakeholder."
+        "desc": "Web dashboards, Power BI reports and mobile alerts for every stakeholder"
       }
     }
   },
@@ -200,43 +204,43 @@
       "dashboard": {
         "tab": "Dashboard",
         "title": "Executive Dashboard",
-        "desc": "Your command center for real-time farm performance and decision making.",
+        "desc": "Your command center for real-time farm performance and decision making",
         "alt": "Smart Poultry executive dashboard"
       },
       "ai": {
         "tab": "AI Insights",
         "title": "AI Operations Center",
-        "desc": "AI-powered monitoring, insights and optimization across every farm and house.",
+        "desc": "AI-powered monitoring, insights and optimization across every farm and house",
         "alt": "Smart Poultry AI operations center"
       },
       "environment": {
         "tab": "Environment",
         "title": "Environmental Monitoring",
-        "desc": "Actual vs predicted temperature, humidity and CO₂ for every house.",
+        "desc": "Actual vs predicted temperature, humidity and CO₂ for every house",
         "alt": "Environmental monitoring chart"
       },
       "cameras": {
         "tab": "Cameras",
         "title": "Camera Monitoring",
-        "desc": "Computer vision counts birds, detects mortality and reads movement patterns.",
+        "desc": "Computer vision counts birds, detects mortality and reads movement patterns",
         "alt": "Camera monitoring system"
       },
       "weight": {
         "tab": "Body Weight",
         "title": "Body Weight Records",
-        "desc": "Track average weight, ODO, growth and target achievement per cycle.",
+        "desc": "Track average weight, ODO, growth and target achievement per cycle",
         "alt": "Body weight records screen"
       },
       "farm": {
         "tab": "Farm Overview",
         "title": "Farm Overview",
-        "desc": "Every house, every sensor and every live alert in a single view.",
+        "desc": "Every house, every sensor and every live alert in a single view",
         "alt": "Farm overview screen"
       },
       "reports": {
         "tab": "Reports (Power BI)",
         "title": "Power BI Reports",
-        "desc": "Executive reporting with cycle comparison, efficiency metrics and benchmarks.",
+        "desc": "Executive reporting with cycle comparison, efficiency metrics and benchmarks",
         "alt": "Power BI operations report"
       }
     },
@@ -244,19 +248,19 @@
       "features": {
         "kpi": {
           "title": "Real-time KPIs",
-          "desc": "Monitor key performance indicators across all farms and houses."
+          "desc": "Monitor key performance indicators across all farms and houses"
         },
         "ai": {
           "title": "AI Powered Insights",
-          "desc": "Get AI-driven recommendations and risk alerts before issues occur."
+          "desc": "Get AI-driven recommendations and risk alerts before issues occur"
         },
         "alerts": {
           "title": "Instant Alerts",
-          "desc": "Critical notifications delivered in real time."
+          "desc": "Critical notifications delivered in real time"
         },
         "multi": {
           "title": "Multi-farm Visibility",
-          "desc": "Compare performance across farms, houses and cycles."
+          "desc": "Compare performance across farms, houses and cycles"
         }
       },
       "cta": "Explore All Features"
@@ -286,38 +290,38 @@
   },
   "outcomes": {
     "eyebrow": "Measurable outcomes",
-    "title": "Results our customers see in the first cycles.",
+    "title": "Results our customers see in the first cycles",
     "stats": {
       "mortality": {
         "value": "-27%",
         "label": "Mortality rate",
-        "desc": "Across broiler cycles after 6 months of deployment."
+        "desc": "Across broiler cycles after 6 months of deployment"
       },
       "fcr": {
         "value": "+8%",
         "label": "Feed conversion",
-        "desc": "Improved FCR through continuous environment tuning."
+        "desc": "Improved FCR through continuous environment tuning"
       },
       "reporting": {
         "value": "-40%",
         "label": "Manual reporting",
-        "desc": "Hours saved per week per farm manager."
+        "desc": "Hours saved per week per farm manager"
       },
       "alert": {
         "value": "<2 min",
         "label": "Alert response",
-        "desc": "From anomaly detection to on-ground action."
+        "desc": "From anomaly detection to on-ground action"
       }
     }
   },
   "finalCta": {
     "title": "Ready to modernize your farms?",
-    "subtitle": "Book a live walkthrough with the Alareeb ICT team. We'll map Smart Poultry to your operation and show a real dashboard in under 30 minutes.",
+    "subtitle": "Book a live walkthrough with the Alareeb ICT team. We'll map Smart Poultry to your operation and show a real dashboard in under 30 minutes",
     "requestDemo": "Request a Demo",
     "talkToSales": "Talk to sales"
   },
   "footer": {
-    "tagline": "The AI operating system for modern poultry farms — IoT, computer vision, predictive analytics and Power BI, unified.",
+    "tagline": "The AI operating system for modern poultry farms — IoT, computer vision, predictive analytics and Power BI, unified",
     "brand": "Smart Poultry",
     "brandSub": "by Alareeb ICT",
     "columns": {
@@ -359,7 +363,7 @@
         }
       }
     },
-    "rights": "© {{year}} Alareeb ICT. All rights reserved.",
+    "rights": "© {{year}} Alareeb ICT. All rights reserved",
     "privacy": "Privacy",
     "terms": "Terms",
     "security": "Security"
@@ -367,7 +371,9 @@
   "challenge": {
     "badge": "Industry Challenges",
     "title": "Why Traditional Poultry Operations Fall Behind",
-    "description": "Modern poultry producers are under constant pressure from rising production costs, labour shortages, environmental variability and fragmented operational data. Together, these challenges reduce profitability, slow decision-making and make it increasingly difficult to scale operations efficiently.",
+    "showMore": "Show More Challenges",
+    "showLess": "Show Less",
+    "description": "Modern poultry producers are under constant pressure from rising production costs, labour shortages, environmental variability and fragmented operational data. Together, these challenges reduce profitability, slow decision-making and make it increasingly difficult to scale operations efficiently",
     "chapterLabel": "Chapter {{number}}",
     "impactLabel": "Business Impact",
     "insightLabel": "Industry Insight:",
@@ -385,73 +391,73 @@
     "chapters": {
       "operational": {
         "title": "Operational Challenges",
-        "subtitle": "The daily operational inefficiencies that directly reduce farm profitability."
+        "subtitle": "The daily operational inefficiencies that directly reduce farm profitability"
       },
       "environmental": {
         "title": "Environmental Challenges",
-        "subtitle": "Environmental conditions change continuously and directly influence flock health and production performance."
+        "subtitle": "Environmental conditions change continuously and directly influence flock health and production performance"
       },
       "decision": {
         "title": "Decision Intelligence Challenges",
-        "subtitle": "Disconnected information prevents proactive operational decisions."
+        "subtitle": "Disconnected information prevents proactive operational decisions"
       }
     },
     "cards": {
       "feed": {
         "title": "Rising Feed Costs",
         "badge": "Highest Business Impact",
-        "description": "Feed represents the largest operating expense in poultry production. Even small improvements in feed conversion can significantly increase overall profitability.",
-        "insight": "Feed accounts for up to 70% of poultry production costs.",
+        "description": "Feed represents the largest operating expense in poultry production. Even small improvements in feed conversion can significantly increase overall profitability",
+        "insight": "Feed accounts for up to 70% of poultry production costs",
         "impact": "High Financial Impact"
       },
       "manual": {
         "title": "Manual Farm Operations",
-        "description": "Daily inspections, reporting and monitoring still rely heavily on manual processes, slowing response times and increasing operational inconsistency.",
+        "description": "Daily inspections, reporting and monitoring still rely heavily on manual processes, slowing response times and increasing operational inconsistency",
         "impact": "Operational Inefficiency"
       },
       "env": {
         "title": "Environmental Instability",
-        "description": "Temperature, humidity, ammonia and CO₂ fluctuations directly affect bird welfare and production consistency.",
+        "description": "Temperature, humidity, ammonia and CO₂ fluctuations directly affect bird welfare and production consistency",
         "impact": "Production Risk"
       },
       "waste": {
         "title": "Water & Feed Waste",
-        "description": "Hidden waste often remains unnoticed until profitability has already been affected.",
+        "description": "Hidden waste often remains unnoticed until profitability has already been affected",
         "impact": "Resource Loss"
       },
       "visibility": {
         "title": "Limited Operational Visibility",
-        "description": "Critical farm information is spread across sensors, spreadsheets and disconnected systems.",
+        "description": "Critical farm information is spread across sensors, spreadsheets and disconnected systems",
         "impact": "Delayed Decisions"
       },
       "detection": {
         "title": "Late Problem Detection",
-        "description": "Health issues, equipment failures and environmental risks are often detected after productivity has already declined.",
+        "description": "Health issues, equipment failures and environmental risks are often detected after productivity has already declined",
         "impact": "Critical Risk"
       }
     },
     "consequences": {
       "title": "The Cost of Inaction",
-      "description": "Without real-time operational intelligence, poultry producers face higher production costs, inconsistent flock performance, delayed interventions and reduced profitability.",
+      "description": "Without real-time operational intelligence, poultry producers face higher production costs, inconsistent flock performance, delayed interventions and reduced profitability",
       "step1": "Operational Problems",
       "step2": "Poor Decisions",
       "step3": "Lower Profitability"
     },
     "transition": {
-      "title": "The problem isn't collecting farm data.",
-      "description": "The real challenge is transforming thousands of daily farm events into timely operational decisions."
+      "title": "The problem isn't collecting farm data",
+      "description": "The real challenge is transforming thousands of daily farm events into timely operational decisions"
     }
   },
   "solutions": {
     "meta": {
       "title": "Solutions — Cognitive Enterprise OS for Poultry | Smart Poultry",
-      "description": "Smart Poultry unifies IoT, computer vision, AI and business intelligence into one cognitive enterprise operating system that predicts, recommends and automates poultry operations."
+      "description": "Smart Poultry unifies IoT, computer vision, AI and business intelligence into one cognitive enterprise operating system that predicts, recommends and automates poultry operations"
     },
     "hero": {
       "badge": "Enterprise Decision Intelligence",
-      "titleLead": "One Platform.",
-      "titleAccent": "Every Poultry Decision.",
-      "subtitle": "Smart Poultry combines AI, IoT, computer vision, closed-loop automation and business intelligence into a single cognitive enterprise platform — so every flock, house and site is understood, predicted and optimised in real time.",
+      "titleLead": "One Platform",
+      "titleAccent": "Every Poultry Decision",
+      "subtitle": "Smart Poultry combines AI, IoT, computer vision, closed-loop automation and business intelligence into a single cognitive enterprise platform — so every flock, house and site is understood, predicted and optimised in real time",
       "primaryCta": "Request Demo",
       "secondaryCta": "Explore Technologies",
       "flow": {
@@ -480,50 +486,50 @@
     "how": {
       "eyebrow": "How it works",
       "title": "From raw signal to autonomous operation",
-      "subtitle": "A single continuous pipeline connects the barn floor to the boardroom — no manual handovers, no disconnected systems.",
+      "subtitle": "A single continuous pipeline connects the barn floor to the boardroom — no manual handovers, no disconnected systems",
       "steps": {
         "sensors": {
           "title": "Sensors",
-          "desc": "Environmental, water, feed and weight telemetry captured every second."
+          "desc": "Environmental, water, feed and weight telemetry captured every second"
         },
         "gateway": {
           "title": "Edge Gateway",
-          "desc": "On-site gateways buffer, normalise and secure data even when offline."
+          "desc": "On-site gateways buffer, normalise and secure data even when offline"
         },
         "cloud": {
           "title": "Cloud Platform",
-          "desc": "A unified data model standardises every site, house and batch."
+          "desc": "A unified data model standardises every site, house and batch"
         },
         "ai": {
           "title": "AI Engine",
-          "desc": "Models learn each flock's behaviour and detect deviation early."
+          "desc": "Models learn each flock's behaviour and detect deviation early"
         },
         "prediction": {
           "title": "Prediction",
-          "desc": "Forecast weight, FCR, mortality risk and environmental drift."
+          "desc": "Forecast weight, FCR, mortality risk and environmental drift"
         },
         "recommendation": {
           "title": "Recommendation",
-          "desc": "Prescriptive actions ranked by business impact."
+          "desc": "Prescriptive actions ranked by business impact"
         },
         "automation": {
           "title": "Automation",
-          "desc": "Approved actions execute directly on controllers."
+          "desc": "Approved actions execute directly on controllers"
         },
         "bi": {
           "title": "Power BI",
-          "desc": "Executive dashboards, benchmarking and board-ready reporting."
+          "desc": "Executive dashboards, benchmarking and board-ready reporting"
         },
         "erp": {
           "title": "ERP",
-          "desc": "Costs, inventory and production sync with enterprise systems."
+          "desc": "Costs, inventory and production sync with enterprise systems"
         }
       }
     },
     "operations": {
       "eyebrow": "Solutions by operation",
       "title": "Built around how you actually operate",
-      "subtitle": "Not modules — operating models. Each production type gets its own intelligence, benchmarks and automation logic.",
+      "subtitle": "Not modules — operating models. Each production type gets its own intelligence, benchmarks and automation logic",
       "challengesLabel": "Business challenges",
       "outcomesLabel": "Business outcomes",
       "featuresLabel": "Included capabilities",
@@ -710,11 +716,11 @@
     "capabilities": {
       "eyebrow": "Core capabilities",
       "title": "Three engines, one intelligence layer",
-      "subtitle": "Each capability compounds the others — data becomes understanding, understanding becomes action.",
+      "subtitle": "Each capability compounds the others — data becomes understanding, understanding becomes action",
       "cards": {
         "ai": {
           "title": "AI Decision Intelligence",
-          "desc": "Models forecast performance, rank interventions and prescribe the next best action for every house.",
+          "desc": "Models forecast performance, rank interventions and prescribe the next best action for every house",
           "items": [
             "Forecasting",
             "Recommendations",
@@ -724,7 +730,7 @@
         },
         "cv": {
           "title": "Computer Vision",
-          "desc": "Cameras become continuous inspectors — counting, weighing and reading flock behaviour without disturbance.",
+          "desc": "Cameras become continuous inspectors — counting, weighing and reading flock behaviour without disturbance",
           "items": [
             "Bird counting",
             "Weight estimation",
@@ -734,7 +740,7 @@
         },
         "iot": {
           "title": "IoT & Closed-loop Automation",
-          "desc": "Sensors and controllers operate as one system, executing approved actions automatically.",
+          "desc": "Sensors and controllers operate as one system, executing approved actions automatically",
           "items": [
             "Temperature",
             "Humidity",
@@ -751,77 +757,77 @@
     "loop": {
       "eyebrow": "Operating philosophy",
       "title": "Closed-loop intelligence",
-      "subtitle": "Smart Poultry does not stop at insight. Every cycle makes the next decision sharper.",
+      "subtitle": "Smart Poultry does not stop at insight. Every cycle makes the next decision sharper",
       "steps": {
         "observe": {
           "title": "Observe",
-          "desc": "Continuous sensing across every house and site."
+          "desc": "Continuous sensing across every house and site"
         },
         "understand": {
           "title": "Understand",
-          "desc": "Context-aware models interpret what the data means."
+          "desc": "Context-aware models interpret what the data means"
         },
         "predict": {
           "title": "Predict",
-          "desc": "Forecast outcomes before they affect the flock."
+          "desc": "Forecast outcomes before they affect the flock"
         },
         "recommend": {
           "title": "Recommend",
-          "desc": "Prescribe the highest-impact corrective action."
+          "desc": "Prescribe the highest-impact corrective action"
         },
         "automate": {
           "title": "Automate",
-          "desc": "Execute approved actions through connected controllers."
+          "desc": "Execute approved actions through connected controllers"
         },
         "improve": {
           "title": "Continuously improve",
-          "desc": "Every result retrains the model for the next cycle."
+          "desc": "Every result retrains the model for the next cycle"
         }
       }
     },
     "architecture": {
       "eyebrow": "Platform architecture",
       "title": "An enterprise stack, not a point solution",
-      "subtitle": "Six layers working as one system — from the sensor in the house to the board report.",
+      "subtitle": "Six layers working as one system — from the sensor in the house to the board report",
       "purposeLabel": "Purpose",
       "valueLabel": "Business value",
       "layers": {
         "executive": {
           "name": "Executive Layer",
-          "purpose": "Group-level visibility across every site and company.",
-          "value": "Faster strategic decisions with a single source of truth."
+          "purpose": "Group-level visibility across every site and company",
+          "value": "Faster strategic decisions with a single source of truth"
         },
         "bi": {
           "name": "Business Intelligence",
-          "purpose": "Dashboards, benchmarking and automated reporting.",
-          "value": "Eliminates manual reporting cycles and reporting lag."
+          "purpose": "Dashboards, benchmarking and automated reporting",
+          "value": "Eliminates manual reporting cycles and reporting lag"
         },
         "operations": {
           "name": "Operations Layer",
-          "purpose": "Cycle management, tasks, alerts and farm workflows.",
-          "value": "Standardised execution across every farm and team."
+          "purpose": "Cycle management, tasks, alerts and farm workflows",
+          "value": "Standardised execution across every farm and team"
         },
         "ai": {
           "name": "AI Layer",
-          "purpose": "Forecasting, anomaly detection and prescriptive engines.",
-          "value": "Problems are prevented instead of investigated."
+          "purpose": "Forecasting, anomaly detection and prescriptive engines",
+          "value": "Problems are prevented instead of investigated"
         },
         "iot": {
           "name": "IoT Layer",
-          "purpose": "Sensors, cameras, gateways and controller integration.",
-          "value": "Trusted real-time data without manual recording."
+          "purpose": "Sensors, cameras, gateways and controller integration",
+          "value": "Trusted real-time data without manual recording"
         },
         "infrastructure": {
           "name": "Infrastructure Layer",
-          "purpose": "Secure cloud, identity, APIs and data governance.",
-          "value": "Enterprise-grade security, scale and compliance."
+          "purpose": "Secure cloud, identity, APIs and data governance",
+          "value": "Enterprise-grade security, scale and compliance"
         }
       }
     },
     "connectivity": {
       "eyebrow": "Farm connectivity",
       "title": "Every asset connected, end to end",
-      "subtitle": "From the LoRaWAN sensor in house 12 to the executive dashboard — one connected fabric.",
+      "subtitle": "From the LoRaWAN sensor in house 12 to the executive dashboard — one connected fabric",
       "nodes": {
         "sensors": {
           "title": "Sensors",
@@ -868,7 +874,7 @@
     "intelligence": {
       "eyebrow": "Operational intelligence",
       "title": "Decision-grade reporting out of the box",
-      "subtitle": "Power BI dashboards built for poultry operations — from live house telemetry to executive benchmarking.",
+      "subtitle": "Power BI dashboards built for poultry operations — from live house telemetry to executive benchmarking",
       "highlights": {
         "kpis": "Live operational KPIs",
         "dashboards": "Role-based dashboards",
@@ -908,49 +914,49 @@
     "outcomes": {
       "eyebrow": "Business outcomes",
       "title": "Measured where it matters — the P&L",
-      "subtitle": "Outcomes reported by enterprise poultry operations running Smart Poultry across their sites.",
+      "subtitle": "Outcomes reported by enterprise poultry operations running Smart Poultry across their sites",
       "items": {
         "feed": {
           "value": "-12%",
           "label": "Feed waste",
-          "desc": "Intake anomalies and line faults detected the same day."
+          "desc": "Intake anomalies and line faults detected the same day"
         },
         "mortality": {
           "value": "-27%",
           "label": "Mortality",
-          "desc": "Health risk flagged days before visible symptoms."
+          "desc": "Health risk flagged days before visible symptoms"
         },
         "fcr": {
           "value": "+8%",
           "label": "Feed conversion",
-          "desc": "Continuous environment and feed optimisation per house."
+          "desc": "Continuous environment and feed optimisation per house"
         },
         "productivity": {
           "value": "+21%",
           "label": "Productivity",
-          "desc": "Teams act on ranked priorities instead of paperwork."
+          "desc": "Teams act on ranked priorities instead of paperwork"
         },
         "visibility": {
           "value": "100%",
           "label": "Operational visibility",
-          "desc": "Every house, site and batch visible in real time."
+          "desc": "Every house, site and batch visible in real time"
         },
         "speed": {
           "value": "10x",
           "label": "Decision speed",
-          "desc": "Reporting lag replaced with live decision support."
+          "desc": "Reporting lag replaced with live decision support"
         },
         "profit": {
           "value": "+15%",
           "label": "Profitability",
-          "desc": "Compounded gains across feed, health and yield."
+          "desc": "Compounded gains across feed, health and yield"
         }
       }
     },
     "difference": {
       "eyebrow": "Competitive differentiation",
       "title": "Why Smart Poultry is different",
-      "subtitle": "Not another dashboard. A cognitive enterprise system.",
+      "subtitle": "Not another dashboard. A cognitive enterprise system",
       "legacy": {
         "title": "Traditional poultry ERP",
         "items": [
@@ -975,45 +981,45 @@
     "integrations": {
       "eyebrow": "Enterprise integrations",
       "title": "Fits the systems you already run",
-      "subtitle": "Open, standards-based integration across your enterprise landscape.",
+      "subtitle": "Open, standards-based integration across your enterprise landscape",
       "items": {
         "erp": {
           "title": "ERP",
-          "desc": "Bi-directional sync of cost, inventory and production."
+          "desc": "Bi-directional sync of cost, inventory and production"
         },
         "bi": {
           "title": "Power BI",
-          "desc": "Native datasets and governed executive reporting."
+          "desc": "Native datasets and governed executive reporting"
         },
         "api": {
           "title": "REST APIs",
-          "desc": "Documented endpoints for any internal system."
+          "desc": "Documented endpoints for any internal system"
         },
         "lorawan": {
           "title": "LoRaWAN",
-          "desc": "Long-range connectivity across remote sites."
+          "desc": "Long-range connectivity across remote sites"
         },
         "email": {
           "title": "Email",
-          "desc": "Scheduled reports and escalation notices."
+          "desc": "Scheduled reports and escalation notices"
         },
         "sms": {
           "title": "SMS",
-          "desc": "Critical alerts delivered without connectivity."
+          "desc": "Critical alerts delivered without connectivity"
         },
         "whatsapp": {
           "title": "WhatsApp",
-          "desc": "Field alerts and approvals where teams already work."
+          "desc": "Field alerts and approvals where teams already work"
         },
         "cloud": {
           "title": "Cloud",
-          "desc": "Secure, scalable enterprise cloud deployment."
+          "desc": "Secure, scalable enterprise cloud deployment"
         }
       }
     },
     "cta": {
       "title": "Ready to transform every poultry decision?",
-      "subtitle": "Start with a guided enterprise pilot on a single site and scale across your group with proven results.",
+      "subtitle": "Start with a guided enterprise pilot on a single site and scale across your group with proven results",
       "primary": "Book Enterprise Pilot",
       "secondary": "Request Demo"
     }
@@ -1022,14 +1028,14 @@
     "hero": {
       "badge": "Enterprise Pricing",
       "title": "Pricing That Grows With Your Farm",
-      "subtitle": "Smart Poultry is delivered as an annual enterprise subscription priced per poultry house. As your operation expands, your per-house rate goes down — so scale always works in your favour.",
+      "subtitle": "Smart Poultry is delivered as an annual enterprise subscription priced per poultry house. As your operation expands, your per-house rate goes down — so scale always works in your favour",
       "primary": "Request Proposal",
       "secondary": "Book a Demo"
     },
     "plans": {
       "eyebrow": "Subscription Plans",
       "title": "Annual Enterprise Subscriptions",
-      "subtitle": "Every plan includes the full Smart Poultry platform. The only difference is scale — and the larger your operation, the lower your per-house investment.",
+      "subtitle": "Every plan includes the full Smart Poultry platform. The only difference is scale — and the larger your operation, the lower your per-house investment",
       "perHouse": "Per House / Year",
       "currency": "SAR",
       "cta": "Request Proposal",
@@ -1038,21 +1044,21 @@
         "starter": {
           "name": "Starter Farm",
           "tag": "",
-          "desc": "For farms operating up to 20 poultry houses.",
+          "desc": "For farms operating up to 20 poultry houses",
           "price": "1,600",
           "houses": "Up to 20 houses"
         },
         "growth": {
           "name": "Growth Enterprise",
           "tag": "Most Popular",
-          "desc": "For farms operating between 20 and 50 poultry houses.",
+          "desc": "For farms operating between 20 and 50 poultry houses",
           "price": "1,400",
           "houses": "20 – 50 houses"
         },
         "scale": {
           "name": "Enterprise Scale",
           "tag": "Best Value",
-          "desc": "For integrators operating more than 50 poultry houses.",
+          "desc": "For integrators operating more than 50 poultry houses",
           "price": "1,200",
           "houses": "50+ houses"
         }
@@ -1072,7 +1078,7 @@
     "infra": {
       "eyebrow": "Infrastructure",
       "title": "Hardware & On-Site Infrastructure Is Priced Separately",
-      "desc": "Your software subscription covers the Smart Poultry platform — not the physical infrastructure required to instrument a poultry house. Infrastructure is scoped and quoted after an on-site readiness assessment by our engineering team.",
+      "desc": "Your software subscription covers the Smart Poultry platform — not the physical infrastructure required to instrument a poultry house. Infrastructure is scoped and quoted after an on-site readiness assessment by our engineering team",
       "estimateLabel": "Estimated infrastructure investment",
       "estimateValue": "≈ SAR 30,000",
       "estimateUnit": "per poultry house",
@@ -1086,48 +1092,48 @@
         "Installation scope"
       ],
       "cta": "Request Site Assessment",
-      "note": "Assessment reports include a per-house bill of materials, installation plan and phased rollout timeline."
+      "note": "Assessment reports include a per-house bill of materials, installation plan and phased rollout timeline"
     },
     "included": {
       "eyebrow": "Always Included",
       "title": "Included in Every Subscription",
-      "subtitle": "No tiers on capability. Every farm on Smart Poultry runs the same enterprise-grade platform.",
+      "subtitle": "No tiers on capability. Every farm on Smart Poultry runs the same enterprise-grade platform",
       "items": [
         {
           "t": "AI Platform",
-          "d": "Predictive models for growth, FCR, mortality and environment."
+          "d": "Predictive models for growth, FCR, mortality and environment"
         },
         {
           "t": "Cloud Hosting",
-          "d": "Managed, redundant cloud infrastructure with continuous monitoring."
+          "d": "Managed, redundant cloud infrastructure with continuous monitoring"
         },
         {
           "t": "Dashboard Access",
-          "d": "Unlimited operational dashboards for your teams."
+          "d": "Unlimited operational dashboards for your teams"
         },
         {
           "t": "Executive Reporting",
-          "d": "Power BI executive reporting across every house and flock."
+          "d": "Power BI executive reporting across every house and flock"
         },
         {
           "t": "Software Updates",
-          "d": "Continuous feature delivery at no additional cost."
+          "d": "Continuous feature delivery at no additional cost"
         },
         {
           "t": "Security Updates",
-          "d": "Ongoing hardening, patching and compliance maintenance."
+          "d": "Ongoing hardening, patching and compliance maintenance"
         },
         {
           "t": "API Access",
-          "d": "REST APIs for ERP, BI and third-party integration."
+          "d": "REST APIs for ERP, BI and third-party integration"
         },
         {
           "t": "Technical Support",
-          "d": "Enterprise support with defined response commitments."
+          "d": "Enterprise support with defined response commitments"
         },
         {
           "t": "Mobile Application",
-          "d": "Field-ready mobile access for supervisors and managers."
+          "d": "Field-ready mobile access for supervisors and managers"
         }
       ]
     },
@@ -1137,25 +1143,25 @@
       "items": [
         {
           "q": "Does pricing include hardware?",
-          "a": "No. The annual subscription covers the Smart Poultry software platform only. Sensors, gateways, cameras, cabling and installation are quoted separately after a site readiness assessment — typically around SAR 30,000 per poultry house."
+          "a": "No. The annual subscription covers the Smart Poultry software platform only. Sensors, gateways, cameras, cabling and installation are quoted separately after a site readiness assessment — typically around SAR 30,000 per poultry house"
         },
         {
           "q": "Can I start with a small number of houses?",
-          "a": "Yes. Most enterprise customers begin with a pilot of 2–5 houses to validate outcomes, then roll out across the rest of the operation on the same commercial terms."
+          "a": "Yes. Most enterprise customers begin with a pilot of 2–5 houses to validate outcomes, then roll out across the rest of the operation on the same commercial terms"
         },
         {
           "q": "Can I upgrade later?",
-          "a": "Yes. Pricing tiers are based on the number of connected houses. As you cross 20 or 50 houses, your per-house rate automatically moves to the better tier at renewal."
+          "a": "Yes. Pricing tiers are based on the number of connected houses. As you cross 20 or 50 houses, your per-house rate automatically moves to the better tier at renewal"
         },
         {
           "q": "Is ERP integration supported?",
-          "a": "Yes. Every subscription is ERP ready, with REST APIs and connectors for SAP, Microsoft Dynamics, Oracle and Power BI."
+          "a": "Yes. Every subscription is ERP ready, with REST APIs and connectors for SAP, Microsoft Dynamics, Oracle and Power BI"
         }
       ]
     },
     "cta": {
       "title": "Ready to Modernize Your Poultry Operations?",
-      "subtitle": "Share your farm profile and our enterprise team will prepare a tailored proposal covering subscription, infrastructure and rollout.",
+      "subtitle": "Share your farm profile and our enterprise team will prepare a tailored proposal covering subscription, infrastructure and rollout",
       "primary": "Request Your Enterprise Proposal",
       "secondary": "Talk to Sales"
     }
@@ -1164,14 +1170,14 @@
     "hero": {
       "badge": "Contact Us",
       "title": "Let's Build Smarter Poultry Operations Together",
-      "subtitle": "Talk to the Smart Poultry enterprise team about digitising your farms — from a single pilot house to a fully connected integrated operation.",
+      "subtitle": "Talk to the Smart Poultry enterprise team about digitising your farms — from a single pilot house to a fully connected integrated operation",
       "primary": "Book a Demo",
       "secondary": "Contact Sales"
     },
     "info": {
       "eyebrow": "Company Information",
       "title": "Alareeb ICT — Smart Poultry Division",
-      "subtitle": "Enterprise poultry intelligence, engineered and supported from Saudi Arabia.",
+      "subtitle": "Enterprise poultry intelligence, engineered and supported from Saudi Arabia",
       "company": "Company Name",
       "companyValue": "Alareeb ICT",
       "division": "Division",
@@ -1195,7 +1201,7 @@
     "form": {
       "eyebrow": "Enterprise Enquiry",
       "title": "Enterprise Contact Form",
-      "subtitle": "Tell us about your operation and the right specialist will respond within one business day.",
+      "subtitle": "Tell us about your operation and the right specialist will respond within one business day",
       "fullName": "Full Name",
       "company": "Company",
       "jobTitle": "Job Title",
@@ -1214,12 +1220,12 @@
       "houses": "Number of Poultry Houses",
       "housesPlaceholder": "Select range",
       "message": "Message",
-      "messagePlaceholder": "Tell us about your operation, current systems and objectives.",
-      "demoCheckbox": "I would like a live demonstration.",
+      "messagePlaceholder": "Tell us about your operation, current systems and objectives",
+      "demoCheckbox": "I would like a live demonstration",
       "submit": "Request Consultation",
       "submitting": "Sending…",
-      "successTitle": "Thank you — your request is in.",
-      "successBody": "A Smart Poultry enterprise specialist will contact you within one business day.",
+      "successTitle": "Thank you — your request is in",
+      "successBody": "A Smart Poultry enterprise specialist will contact you within one business day",
       "successReset": "Send another enquiry",
       "required": "Required"
     },
@@ -1229,15 +1235,15 @@
       "items": [
         {
           "t": "Book a Live Demo",
-          "d": "A guided walkthrough of the platform using real poultry operating scenarios and dashboards."
+          "d": "A guided walkthrough of the platform using real poultry operating scenarios and dashboards"
         },
         {
           "t": "Technical Consultation",
-          "d": "Architecture, connectivity and integration review with our engineering team."
+          "d": "Architecture, connectivity and integration review with our engineering team"
         },
         {
           "t": "Enterprise Pilot Project",
-          "d": "A scoped pilot across selected houses with measurable KPIs before full rollout."
+          "d": "A scoped pilot across selected houses with measurable KPIs before full rollout"
         }
       ]
     },
@@ -1250,7 +1256,7 @@
     },
     "cta": {
       "title": "Ready to Transform Every Poultry Decision?",
-      "subtitle": "Our specialists work with integrators, producers and investors to turn farm data into measurable profitability.",
+      "subtitle": "Our specialists work with integrators, producers and investors to turn farm data into measurable profitability",
       "primary": "Talk to Our Experts",
       "secondary": "View Pricing"
     }
@@ -1259,7 +1265,7 @@
     "hero": {
       "badge": "Real Enterprise Deployment",
       "title": "Proven in Real Poultry Operations",
-      "subtitle": "Discover how Smart Poultry has been successfully deployed in commercial poultry farms, delivering connected monitoring, AI-powered insights, and operational visibility.",
+      "subtitle": "Discover how Smart Poultry has been successfully deployed in commercial poultry farms, delivering connected monitoring, AI-powered insights, and operational visibility",
       "primary": "View Deployment",
       "secondary": "Request a Demo",
       "collage": {
@@ -1274,7 +1280,7 @@
     "customer": {
       "eyebrow": "Customer Profile",
       "title": "A commercial poultry producer operating at regional scale",
-      "subtitle": "Smart Poultry was deployed across active production farms, not a laboratory pilot.",
+      "subtitle": "Smart Poultry was deployed across active production farms, not a laboratory pilot",
       "items": {
         "customer": {
           "label": "Customer",
@@ -1304,8 +1310,8 @@
     },
     "deployment": {
       "eyebrow": "Deployment Overview",
-      "title": "Two farms. Sixteen connected poultry houses.",
-      "subtitle": "A staged rollout that moved from first farm to full operational coverage without disrupting production.",
+      "title": "Two farms. Sixteen connected poultry houses",
+      "subtitle": "A staged rollout that moved from first farm to full operational coverage without disrupting production",
       "farms": {
         "caapp3": {
           "name": "CAAPP 3",
@@ -1329,7 +1335,7 @@
     "infrastructure": {
       "eyebrow": "Infrastructure Deployed",
       "title": "What was installed on the ground",
-      "subtitle": "Enterprise-grade sensing inside every house, plus farm-level monitoring and long-range connectivity.",
+      "subtitle": "Enterprise-grade sensing inside every house, plus farm-level monitoring and long-range connectivity",
       "houseTitle": "Inside every poultry house",
       "houseNote": "Replicated identically across all 16 houses",
       "farmTitle": "Farm level",
@@ -1338,95 +1344,95 @@
         "th": {
           "qty": "2 ×",
           "name": "Temperature & Humidity Sensors",
-          "desc": "Continuous climate readings from two zones per house."
+          "desc": "Continuous climate readings from two zones per house"
         },
         "co2": {
           "qty": "2 ×",
           "name": "CO₂ Sensors",
-          "desc": "Air quality tracking to protect bird performance."
+          "desc": "Air quality tracking to protect bird performance"
         },
         "water": {
           "qty": "1 ×",
           "name": "Water Flow Meter",
-          "desc": "Live consumption as an early welfare indicator."
+          "desc": "Live consumption as an early welfare indicator"
         },
         "weight": {
           "qty": "1 ×",
           "name": "Bird Weight Scale",
-          "desc": "Automatic growth curve capture without manual sampling."
+          "desc": "Automatic growth curve capture without manual sampling"
         },
         "silo": {
           "qty": "1 ×",
           "name": "Feed Silo Sensor",
-          "desc": "Feed level visibility and consumption trends."
+          "desc": "Feed level visibility and consumption trends"
         }
       },
       "farm": {
         "tank": {
           "qty": "",
           "name": "Water Tank Sensor",
-          "desc": "Site-wide water reserve monitoring."
+          "desc": "Site-wide water reserve monitoring"
         },
         "diesel": {
           "qty": "",
           "name": "Diesel Tank Sensor",
-          "desc": "Backup fuel levels tracked continuously."
+          "desc": "Backup fuel levels tracked continuously"
         },
         "outdoor": {
           "qty": "",
           "name": "Outdoor Temperature & Humidity Sensor",
-          "desc": "External conditions for climate context."
+          "desc": "External conditions for climate context"
         },
         "lorawan": {
           "qty": "",
           "name": "LoRaWAN Base Station",
-          "desc": "Long-range, low-power coverage for the entire site."
+          "desc": "Long-range, low-power coverage for the entire site"
         }
       }
     },
     "architecture": {
       "eyebrow": "Deployment Architecture",
       "title": "From sensor signal to executive decision",
-      "subtitle": "Every reading travels the same governed path — field to cloud to boardroom.",
+      "subtitle": "Every reading travels the same governed path — field to cloud to boardroom",
       "layers": {
         "sensors": {
           "name": "Sensor Layer",
-          "desc": "Climate, CO₂, water, feed and weight sensors in every house."
+          "desc": "Climate, CO₂, water, feed and weight sensors in every house"
         },
         "lorawan": {
           "name": "LoRaWAN Network",
-          "desc": "Low-power long-range transport across the whole farm."
+          "desc": "Low-power long-range transport across the whole farm"
         },
         "base": {
           "name": "Base Station",
-          "desc": "On-site gateway aggregating and forwarding traffic."
+          "desc": "On-site gateway aggregating and forwarding traffic"
         },
         "cloud": {
           "name": "Cloud Platform",
-          "desc": "Secure ingestion, storage and normalization."
+          "desc": "Secure ingestion, storage and normalization"
         },
         "ai": {
           "name": "AI Engine",
-          "desc": "Pattern detection, anomaly alerts and predictive signals."
+          "desc": "Pattern detection, anomaly alerts and predictive signals"
         },
         "bi": {
           "name": "Power BI",
-          "desc": "Operational and executive reporting layer."
+          "desc": "Operational and executive reporting layer"
         },
         "managers": {
           "name": "Farm Managers",
-          "desc": "Daily operational visibility and real-time alerts."
+          "desc": "Daily operational visibility and real-time alerts"
         },
         "executives": {
           "name": "Executives",
-          "desc": "Portfolio-level performance across all houses."
+          "desc": "Portfolio-level performance across all houses"
         }
       }
     },
     "gallery": {
       "eyebrow": "Installation Gallery",
       "title": "Inside the installation",
-      "subtitle": "Photography from the live deployment across CAAPP 3 and CAAPP 7.",
+      "subtitle": "Photography from the live deployment across CAAPP 3 and CAAPP 7",
       "all": "All",
       "placeholder": "Photo coming soon",
       "categories": {
@@ -1442,144 +1448,144 @@
     "connected": {
       "eyebrow": "What Was Connected",
       "title": "Every critical asset on one platform",
-      "subtitle": "Each stream feeds the same operational data model.",
+      "subtitle": "Each stream feeds the same operational data model",
       "items": {
         "climate": {
           "name": "Climate Monitoring",
-          "desc": "Temperature and humidity per zone, per house."
+          "desc": "Temperature and humidity per zone, per house"
         },
         "co2": {
           "name": "CO₂ Monitoring",
-          "desc": "Continuous air quality tracking."
+          "desc": "Continuous air quality tracking"
         },
         "water": {
           "name": "Water Consumption",
-          "desc": "Flow metering at house level."
+          "desc": "Flow metering at house level"
         },
         "feed": {
           "name": "Feed Monitoring",
-          "desc": "Silo levels and consumption trends."
+          "desc": "Silo levels and consumption trends"
         },
         "weight": {
           "name": "Bird Weight",
-          "desc": "Automated growth tracking."
+          "desc": "Automated growth tracking"
         },
         "tanks": {
           "name": "Tank Monitoring",
-          "desc": "Water and diesel reserves."
+          "desc": "Water and diesel reserves"
         },
         "weather": {
           "name": "Outdoor Weather",
-          "desc": "External climate context."
+          "desc": "External climate context"
         },
         "bi": {
           "name": "Power BI",
-          "desc": "Executive and operational reporting."
+          "desc": "Executive and operational reporting"
         },
         "mobile": {
           "name": "Mobile Dashboard",
-          "desc": "Farm visibility from anywhere."
+          "desc": "Farm visibility from anywhere"
         },
         "ai": {
           "name": "AI Analytics",
-          "desc": "Structured, AI-ready data foundation."
+          "desc": "Structured, AI-ready data foundation"
         }
       }
     },
     "benefits": {
       "eyebrow": "Operational Benefits",
       "title": "What changed for the operation",
-      "subtitle": "Achievements delivered by the deployment itself — no estimated figures.",
+      "subtitle": "Achievements delivered by the deployment itself — no estimated figures",
       "items": {
         "visibility": {
           "name": "Centralized Farm Visibility",
-          "desc": "All 16 houses across two farms in a single operational view."
+          "desc": "All 16 houses across two farms in a single operational view"
         },
         "monitoring": {
           "name": "Continuous Environmental Monitoring",
-          "desc": "Climate and air quality tracked around the clock."
+          "desc": "Climate and air quality tracked around the clock"
         },
         "alerts": {
           "name": "Real-Time Alerts",
-          "desc": "Deviations surfaced the moment they occur."
+          "desc": "Deviations surfaced the moment they occur"
         },
         "remote": {
           "name": "Remote Farm Monitoring",
-          "desc": "Conditions reviewed without being on site."
+          "desc": "Conditions reviewed without being on site"
         },
         "sensors": {
           "name": "Connected Sensor Infrastructure",
-          "desc": "Standardized sensing replicated across every house."
+          "desc": "Standardized sensing replicated across every house"
         },
         "dashboards": {
           "name": "Executive Dashboards",
-          "desc": "Leadership reporting built on live field data."
+          "desc": "Leadership reporting built on live field data"
         },
         "aiReady": {
           "name": "AI-Ready Data Collection",
-          "desc": "Clean, structured histories ready for modelling."
+          "desc": "Clean, structured histories ready for modelling"
         },
         "scalable": {
           "name": "Scalable Architecture",
-          "desc": "New houses and farms onboard without redesign."
+          "desc": "New houses and farms onboard without redesign"
         }
       }
     },
     "why": {
       "eyebrow": "Why This Matters",
       "title": "Evidence, not claims",
-      "subtitle": "This deployment validates Smart Poultry as a production-ready enterprise platform.",
+      "subtitle": "This deployment validates Smart Poultry as a production-ready enterprise platform",
       "items": {
         "commercial": {
           "name": "Commercial Deployment",
-          "desc": "Delivered for a commercial producer, not a demonstration environment."
+          "desc": "Delivered for a commercial producer, not a demonstration environment"
         },
         "operating": {
           "name": "Real Operating Farms",
-          "desc": "Installed and commissioned inside active production houses."
+          "desc": "Installed and commissioned inside active production houses"
         },
         "scalable": {
           "name": "Scalable Architecture",
-          "desc": "The same blueprint extends from 16 houses to hundreds."
+          "desc": "The same blueprint extends from 16 houses to hundreds"
         },
         "enterprise": {
           "name": "Enterprise Infrastructure",
-          "desc": "LoRaWAN, cloud and BI layers built to enterprise standards."
+          "desc": "LoRaWAN, cloud and BI layers built to enterprise standards"
         },
         "ecosystem": {
           "name": "AI-Ready Ecosystem",
-          "desc": "Continuous structured data enabling predictive intelligence."
+          "desc": "Continuous structured data enabling predictive intelligence"
         },
         "expansion": {
           "name": "Future Expansion",
-          "desc": "Designed from day one for additional farms and regions."
+          "desc": "Designed from day one for additional farms and regions"
         }
       }
     },
     "future": {
       "eyebrow": "Future Vision",
       "title": "This is the beginning, not the milestone",
-      "subtitle": "The CAAPP deployment is the first step of a regional enterprise poultry network.",
+      "subtitle": "The CAAPP deployment is the first step of a regional enterprise poultry network",
       "steps": {
         "pilot": {
           "name": "CAAPP Pilot",
-          "desc": "Proof of concept validated in live houses."
+          "desc": "Proof of concept validated in live houses"
         },
         "operational": {
           "name": "Operational Deployment",
-          "desc": "16 houses running on the platform today."
+          "desc": "16 houses running on the platform today"
         },
         "additional": {
           "name": "Additional Farms",
-          "desc": "Rollout to further CAAPP sites."
+          "desc": "Rollout to further CAAPP sites"
         },
         "regional": {
           "name": "Regional Expansion",
-          "desc": "Producers across the Kingdom and the Gulf."
+          "desc": "Producers across the Kingdom and the Gulf"
         },
         "network": {
           "name": "Enterprise Poultry Network",
-          "desc": "A connected intelligence layer for the industry."
+          "desc": "A connected intelligence layer for the industry"
         }
       },
       "status": {
@@ -1590,7 +1596,7 @@
     },
     "cta": {
       "title": "Ready to Become Our Next Success Story?",
-      "subtitle": "Talk to our enterprise team about a deployment plan for your farms.",
+      "subtitle": "Talk to our enterprise team about a deployment plan for your farms",
       "primary": "Book Enterprise Demo",
       "secondary": "Request Site Assessment"
     }
