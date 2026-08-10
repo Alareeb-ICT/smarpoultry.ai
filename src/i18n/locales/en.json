@@ -1217,6 +1217,14 @@
         "parentStock": "Parent Stock",
         "hatchery": "Hatchery"
       },
+      "priority": "Priority",
+      "priorityPlaceholder": "Select priority level",
+      "priorities": {
+        "0": "Low",
+        "1": "Medium",
+        "2": "High",
+        "3": "Urgent"
+    },
       "houses": "Number of Poultry Houses",
       "housesPlaceholder": "Select range",
       "message": "Message",

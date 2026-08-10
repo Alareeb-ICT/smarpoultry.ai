@@ -1217,6 +1217,14 @@
         "parentStock": "أمهات",
         "hatchery": "مفرخات"
       },
+     "priority": "الأولوية",
+      "priorityPlaceholder": "اختر درجة الأهمية",
+      "priorities": {
+        "0": "منخفضة",
+        "1": "متوسطة",
+        "2": "عالية",
+        "3": "عاجلة جداً"
+      },
       "houses": "عدد بيوت الدواجن",
       "housesPlaceholder": "اختر النطاق",
       "message": "الرسالة",

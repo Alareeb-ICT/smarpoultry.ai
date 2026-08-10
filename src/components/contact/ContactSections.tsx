@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useId, FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
@@ -9,18 +9,20 @@ import {
   Globe,
   Clock,
   Linkedin,
-  Youtube,
+  Facebook,
   Send,
   CheckCircle2,
   PlayCircle,
   Wrench,
   Rocket,
   LifeBuoy,
-  Facebook,
+  Loader2,
+  LucideIcon,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { DemoModal } from "@/components/home/DemoModal";
 import { Reveal, SectionHeading } from "@/components/solutions/Reveal";
+import { submitHelpdeskTicket } from "@/utils/helpdesk";
 
 /* ---------------------------------- Hero --------------------------------- */
 
@@ -54,7 +56,7 @@ export function ContactHero() {
           <button
             type="button"
             onClick={() => setDemoOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-highlight px-6 py-3 text-sm font-semibold text-brand-deep shadow-elevated transition-transform hover:scale-[1.03]"
+            className="inline-flex items-center gap-2 rounded-full bg-highlight px-6 py-3 text-sm font-semibold text-brand-deep shadow-elevated transition-transform hover:scale-[1.03] active:scale-[0.98]"
           >
             {t("contact.hero.primary")}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -74,17 +76,14 @@ export function ContactHero() {
 
 /* ------------------------------ Info + Form ------------------------------- */
 
-function InfoRow({
-  icon: Icon,
-  label,
-  value,
-  href,
-}: {
-  icon: typeof Phone;
+interface InfoRowProps {
+  icon: LucideIcon;
   label: string;
   value: string;
   href?: string;
-}) {
+}
+
+function InfoRow({ icon: Icon, label, value, href }: InfoRowProps) {
   return (
     <div className="flex items-start gap-4 rounded-2xl border border-border bg-card px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-sm">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
@@ -97,7 +96,7 @@ function InfoRow({
         {href ? (
           <a
             href={href}
-            className="mt-1 block truncate text-sm font-medium text-foreground transition-colors hover:text-brand"
+            className="mt-1 block truncate text-sm font-medium text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             {value}
           </a>
@@ -111,28 +110,35 @@ function InfoRow({
 
 const HOUSE_RANGES = ["1–10", "10–20", "20–50", "50–100", "100+"];
 const FARM_TYPE_KEYS = ["broilers", "layers", "parentStock", "hatchery"] as const;
+const PRIORITY_KEYS = ["0", "1", "2", "3"] as const; // 0: Low, 1: Medium, 2: High, 3: Urgent
 
 const fieldClass =
-  "mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-brand focus:ring-2 focus:ring-brand/20";
+  "mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-60";
 
-function Field({
-  label,
-  name,
-  type = "text",
-  required,
-}: {
+interface FieldProps {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
-}) {
+  placeholder?: string;
+}
+
+function Field({ label, name, type = "text", required, placeholder }: FieldProps) {
+  const id = useId();
   return (
-    <label className="block">
-      <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        {label}
-      </span>
-      <input type={type} name={name} required={required} className={fieldClass} />
-    </label>
+    <div className="block">
+      <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+        {label} {required && <span className="text-destructive">*</span>}
+      </label>
+      <input
+        id={id}
+        type={type}
+        name={name}
+        required={required}
+        placeholder={placeholder}
+        className={fieldClass}
+      />
+    </div>
   );
 }
 
@@ -140,14 +146,47 @@ export function ContactMain() {
   const { t } = useTranslation();
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const farmTypeId = useId();
+  const housesId = useId();
+  const priorityId = useId();
+  const messageId = useId();
+  const demoCheckboxId = useId();
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setErrorMessage(null);
+
+    const formData = new FormData(e.currentTarget);
+    const payload = Object.fromEntries(formData.entries());
+
+    try {
+      await submitHelpdeskTicket({
+        data: {
+          fullName: payload.fullName as string,
+          company: payload.company as string,
+          jobTitle: payload.jobTitle as string,
+          email: payload.email as string,
+          phone: payload.phone as string,
+          country: payload.country as string,
+          farmName: payload.farmName as string,
+          farmType: payload.farmType as string,
+          houses: payload.houses as string,
+          priority: (payload.priority as string) || "1",
+          message: payload.message as string,
+          demo: payload.demo === "on",
+        },
+      });
+
       setSubmitted(true);
-    }, 900);
+    } catch (error: any) {
+      console.error("Submission failed:", error);
+      setErrorMessage(error?.message || "حدث خطأ غير متوقع أثناء إرسال البيانات");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -222,27 +261,27 @@ export function ContactMain() {
                   <a
                     href="https://www.linkedin.com/company/smartpoultryai"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-primary-foreground"
+                    className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   >
                     <Linkedin className="h-4.5 w-4.5" />
                   </a>
                   <a
                     href="https://www.facebook.com/profile.php?id=61592420902783"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label="Facebook"
-                    className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-primary-foreground"
+                    className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   >
                     <Facebook className="h-4.5 w-4.5" />
                   </a>
                   <a
                     href="https://x.com/SmartPoultryAi"
                     target="_blank"
-                    rel="noreferrer"
-                    aria-label="X"
-                    className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-primary-foreground"
+                    rel="noopener noreferrer"
+                    aria-label="X (Twitter)"
+                    className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   >
                     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
                       <path d="M18.244 2H21.5l-7.19 8.21L22.5 22h-6.59l-5.16-6.75L4.84 22H1.58l7.69-8.78L1.5 2h6.75l4.66 6.17L18.244 2Zm-1.16 18h1.81L7.01 3.9H5.06L17.084 20Z" />
@@ -283,7 +322,7 @@ export function ContactMain() {
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+                      className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20 active:scale-95"
                     >
                       {t("contact.form.successReset")}
                     </button>
@@ -293,6 +332,12 @@ export function ContactMain() {
                     onSubmit={handleSubmit}
                     className="mt-8 rounded-[1.5rem] border border-white/10 bg-white/95 p-6 text-foreground backdrop-blur sm:p-8"
                   >
+                    {errorMessage && (
+                      <div className="mb-6 rounded-2xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
+                        {errorMessage}
+                      </div>
+                    )}
+
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       <Field
                         label={t("contact.form.fullName")}
@@ -319,11 +364,11 @@ export function ContactMain() {
                       <Field label={t("contact.form.country")} name="country" />
                       <Field label={t("contact.form.farmName")} name="farmName" />
 
-                      <label className="block">
-                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                      <div className="block">
+                        <label htmlFor={farmTypeId} className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {t("contact.form.farmType")}
-                        </span>
-                        <select name="farmType" className={fieldClass} defaultValue="">
+                        </label>
+                        <select id={farmTypeId} name="farmType" className={fieldClass} defaultValue="">
                           <option value="" disabled>
                             {t("contact.form.farmTypePlaceholder")}
                           </option>
@@ -333,13 +378,13 @@ export function ContactMain() {
                             </option>
                           ))}
                         </select>
-                      </label>
+                      </div>
 
-                      <label className="block sm:col-span-2">
-                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                      <div className="block">
+                        <label htmlFor={housesId} className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {t("contact.form.houses")}
-                        </span>
-                        <select name="houses" className={fieldClass} defaultValue="">
+                        </label>
+                        <select id={housesId} name="houses" className={fieldClass} defaultValue="">
                           <option value="" disabled>
                             {t("contact.form.housesPlaceholder")}
                           </option>
@@ -349,39 +394,66 @@ export function ContactMain() {
                             </option>
                           ))}
                         </select>
-                      </label>
+                      </div>
 
-                      <label className="block sm:col-span-2">
-                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                      <div className="block">
+                        <label htmlFor={priorityId} className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                          {t("contact.form.priority") || "Priority"}
+                        </label>
+                        <select id={priorityId} name="priority" className={fieldClass} defaultValue="1">
+                          <option value="" disabled>
+                            {t("contact.form.priorityPlaceholder") || "Select Priority"}
+                          </option>
+                          {PRIORITY_KEYS.map((p) => (
+                            <option key={p} value={p}>
+                              {t(`contact.form.priorities.${p}`) || p}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="block sm:col-span-2">
+                        <label htmlFor={messageId} className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {t("contact.form.message")}
-                        </span>
+                        </label>
                         <textarea
+                          id={messageId}
                           name="message"
                           rows={4}
                           placeholder={t("contact.form.messagePlaceholder")}
                           className={fieldClass}
                         />
-                      </label>
+                      </div>
                     </div>
 
-                    <label className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">
+                    <div className="mt-6 flex items-center gap-3">
                       <input
+                        id={demoCheckboxId}
                         type="checkbox"
                         name="demo"
-                        className="h-4 w-4 rounded border-border text-brand accent-[var(--color-brand,#00665D)] focus:ring-brand"
+                        className="h-4 w-4 rounded border-border text-brand accent-brand focus:ring-brand"
                       />
-                      {t("contact.form.demoCheckbox")}
-                    </label>
+                      <label htmlFor={demoCheckboxId} className="cursor-pointer text-sm text-muted-foreground select-none">
+                        {t("contact.form.demoCheckbox")}
+                      </label>
+                    </div>
 
                     <button
                       type="submit"
                       disabled={loading}
-                      className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition-transform hover:scale-[1.02] disabled:opacity-70"
+                      className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
                     >
-                      {loading
-                        ? t("contact.form.submitting")
-                        : t("contact.form.submit")}
-                      <Send className="h-4 w-4 rtl:-scale-x-100" />
+                      {loading ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          <span>{t("contact.form.submitting")}</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{t("contact.form.submit")}</span>
+                          <Send className="h-4 w-4 rtl:-scale-x-100" />
+                        </>
+                      )}
                     </button>
                   </form>
                 )}
@@ -400,10 +472,10 @@ const WHY_ICONS = [PlayCircle, Wrench, Rocket];
 
 export function WhyContact() {
   const { t } = useTranslation();
-  const items = t("contact.why.items", { returnObjects: true }) as {
+  const items = (t("contact.why.items", { returnObjects: true }) || []) as Array<{
     t: string;
     d: string;
-  }[];
+  }>;
 
   return (
     <section className="relative bg-muted/40 py-24">
@@ -413,24 +485,25 @@ export function WhyContact() {
           title={t("contact.why.title")}
         />
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {items.map((item, i) => {
-            const Icon = WHY_ICONS[i % WHY_ICONS.length];
-            return (
-              <Reveal key={item.t} delay={i * 120}>
-                <div className="group h-full rounded-3xl border border-border bg-card p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-elevated">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-brand transition-colors group-hover:bg-brand group-hover:text-primary-foreground">
-                    <Icon className="h-6 w-6" />
-                  </span>
-                  <h3 className="mt-6 text-lg font-semibold text-foreground">
-                    {item.t}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                    {item.d}
-                  </p>
-                </div>
-              </Reveal>
-            );
-          })}
+          {Array.isArray(items) &&
+            items.map((item, i) => {
+              const Icon = WHY_ICONS[i % WHY_ICONS.length];
+              return (
+                <Reveal key={item.t || i} delay={i * 120}>
+                  <div className="group h-full rounded-3xl border border-border bg-card p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-elevated">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-brand transition-colors group-hover:bg-brand group-hover:text-primary-foreground">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <h3 className="mt-6 text-lg font-semibold text-foreground">
+                      {item.t}
+                    </h3>
+                    <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                      {item.d}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
         </div>
       </div>
     </section>
@@ -473,8 +546,8 @@ export function ContactMap() {
               <a
                 href="https://maps.google.com/?q=Riyadh,Saudi+Arabia"
                 target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-brand/40 hover:text-brand"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-brand/40 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 {t("contact.map.cta")}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -511,7 +584,7 @@ export function ContactCTA() {
           <button
             type="button"
             onClick={() => setDemoOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-highlight px-6 py-3 text-sm font-semibold text-brand-deep shadow-elevated transition-transform hover:scale-[1.03]"
+            className="inline-flex items-center gap-2 rounded-full bg-highlight px-6 py-3 text-sm font-semibold text-brand-deep shadow-elevated transition-transform hover:scale-[1.03] active:scale-[0.98]"
           >
             {t("contact.cta.primary")}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -526,5 +599,19 @@ export function ContactCTA() {
       </Reveal>
       <DemoModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} />
     </section>
+  );
+}
+
+/* ----------------------------- Default Page Export ---------------------------- */
+
+export default function ContactPage() {
+  return (
+    <main className="min-h-screen bg-background">
+      <ContactHero />
+      <ContactMain />
+      <WhyContact />
+      <ContactMap />
+      <ContactCTA />
+    </main>
   );
 }
