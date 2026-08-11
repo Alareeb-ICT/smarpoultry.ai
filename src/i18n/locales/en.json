@@ -1032,11 +1032,45 @@
       "primary": "Request Proposal",
       "secondary": "Book a Demo"
     },
+    "calculator": {
+      "eyebrow": "TECHNOLOGY COST ESTIMATOR",
+      "title": "Understand Your Technology Cost Per Bird",
+      "description": "Estimate the cost of running Smart Poultry across your operation based on the number of houses, birds per house, and production cycles.",
+      "supportingText": "See how subscription scale and infrastructure investment translate into a simple cost per bird.",
+      "subtitle": "See how your farm size and production volume affect the technology cost per bird.",
+      "houses": "Number of Houses",
+      "birdsPerHouse": "Birds per House / Cycle",
+      "cyclesPerYear": "Production Cycles / Year",
+      "starter": "Starter",
+      "growth": "Growth",
+      "enterprise": "Enterprise",
+      "costPerBirdTitle": "Smart Poultry Technology Cost",
+      "halalaUnit": "Halala / Bird",
+      "sarUnit": "SAR {{sar}} / Bird",
+      "subscription": "Subscription",
+      "depreciation": "Infrastructure Depreciation",
+      "farmSummary": {
+        "title": "Your Farm",
+        "houses": "{{count}} Houses",
+        "birds": "{{count}} Birds / House",
+        "cycles": "{{count}} Cycles / Year",
+        "totalBirds": "{{count}}M Birds / Year"
+      },
+      "annualCost": {
+        "title": "Annual Cost Summary",
+        "subscription": "Annual Subscription",
+        "investment": "Infrastructure Investment",
+        "depreciation": "Annual Infrastructure Depreciation"
+      },
+      "scaleMessage": "As your operation scales, your Smart Poultry technology cost per bird decreases through volume-based subscription pricing.",
+      "howItWorks": "How is the Technology Cost Calculated?",
+      "disclaimer": "Infrastructure pricing is estimated based on an internal reference cost depreciated over 10 years for this calculator. Final infrastructure pricing depends on farm readiness, existing infrastructure, equipment requirements, connectivity, and installation scope."
+    },
     "plans": {
       "eyebrow": "Subscription Plans",
       "title": "Annual Enterprise Subscriptions",
       "subtitle": "Every plan includes the full Smart Poultry platform. The only difference is scale — and the larger your operation, the lower your per-house investment",
-      "perHouse": "Per House / Year",
+      "perHouse": "Per House / Month",
       "currency": "SAR",
       "cta": "Request Proposal",
       "featuresTitle": "Included in this plan",
