@@ -274,7 +274,7 @@ export function TechnologyCostCalculator() {
                     </ul>
                   </div>
 
-                  {/* Annual Cost Card */}
+                 {/* Annual Cost Card */}
                   <div className="rounded-2xl border border-emerald-800/30 bg-[#1A342B] p-5">
                     <div className="mb-3 text-xs font-bold uppercase tracking-wider text-[#9EB1A9]">
                       {t("pricing.calculator.annualCost.title")}
@@ -282,15 +282,21 @@ export function TechnologyCostCalculator() {
                     <ul className="space-y-3 text-xs">
                       <li className="flex justify-between items-center text-white/80 border-b border-white/10 pb-2">
                         <span>{t("pricing.calculator.annualCost.subscription")}</span>
-                        <span className="font-bold text-white">{formatNum(annualSubscription)} ر.س</span>
+                        <span className="font-bold text-white">
+                          {formatNum(annualSubscription)} {t("pricing.calculator.sarSymbol")}
+                        </span>
                       </li>
                       <li className="flex justify-between items-center text-white/60">
                         <span>{t("pricing.calculator.annualCost.investment")}</span>
-                        <span>{formatNum(totalInfraInvestment)} ر.س</span>
+                        <span>
+                          {formatNum(totalInfraInvestment)} {t("pricing.calculator.sarSymbol")}
+                        </span>
                       </li>
                       <li className="flex justify-between items-center text-white/80">
                         <span>{t("pricing.calculator.annualCost.depreciation")}</span>
-                        <span className="font-bold text-white">{formatNum(annualInfraDepreciation)} ر.س</span>
+                        <span className="font-bold text-white">
+                          {formatNum(annualInfraDepreciation)} {t("pricing.calculator.sarSymbol")}
+                        </span>
                       </li>
                     </ul>
                   </div>
