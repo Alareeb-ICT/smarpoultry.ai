@@ -42,7 +42,7 @@ export function FinalCTA() {
                 </button>
 
                 <a
-                  href="mailto:sales@alareeb.com"
+                  href="mailto:info@smartpoultary.ai"
                   className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
                 >
                   {t("finalCta.talkToSales")}

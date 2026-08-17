@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
@@ -9,7 +9,6 @@ import {
   Globe,
   Clock,
   Linkedin,
-  Youtube,
   Send,
   CheckCircle2,
   PlayCircle,
@@ -17,10 +16,12 @@ import {
   Rocket,
   LifeBuoy,
   Facebook,
+  AlertCircle,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { DemoModal } from "@/components/home/DemoModal";
 import { Reveal, SectionHeading } from "@/components/solutions/Reveal";
+import { handleFormSubmission } from "@/utils/formHandler";
 
 /* ---------------------------------- Hero --------------------------------- */
 
@@ -60,7 +61,7 @@ export function ContactHero() {
             <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </button>
           <a
-            href="mailto:sales@alareeb.com"
+            href="mailto:info@smartpoultary.ai"
             className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
           >
             {t("contact.hero.secondary")}
@@ -140,14 +141,42 @@ export function ContactMain() {
   const { t } = useTranslation();
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setErrorMessage("");
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = {
+      fullName: (formData.get("fullName") as string) || "",
+      company: (formData.get("company") as string) || "",
+      jobTitle: (formData.get("jobTitle") as string) || "",
+      email: (formData.get("email") as string) || "",
+      phone: (formData.get("phone") as string) || "",
+      country: (formData.get("country") as string) || "",
+      farmName: (formData.get("farmName") as string) || "",
+      farmType: (formData.get("farmType") as string) || "",
+      houses: (formData.get("houses") as string) || "",
+      message: (formData.get("message") as string) || "",
+      isDemoRequest: formData.get("demo") === "on",
+    };
+
+    try {
+      await handleFormSubmission({ data: payload });
       setSubmitted(true);
-    }, 900);
+    } catch (error: unknown) {
+      const err = error as Error;
+      console.error("Failed to send message:", err);
+      setErrorMessage(
+        err.message || "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -193,13 +222,13 @@ export function ContactMain() {
                   icon={Mail}
                   label={t("contact.info.sales")}
                   value={t("contact.info.salesValue")}
-                  href="mailto:sales@alareeb.com"
+                  href="mailto:info@smartpoultary.ai"
                 />
                 <InfoRow
                   icon={LifeBuoy}
                   label={t("contact.info.support")}
                   value={t("contact.info.supportValue")}
-                  href="mailto:support@alareeb.com"
+                  href="mailto:info@smartpoultary.ai"
                 />
                 <InfoRow
                   icon={Globe}
@@ -241,10 +270,15 @@ export function ContactMain() {
                     href="https://x.com/SmartPoultryAi"
                     target="_blank"
                     rel="noreferrer"
-                    aria-label="X"
+                    aria-label="X (formerly Twitter)"
                     className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-primary-foreground"
                   >
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-4 w-4"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
                       <path d="M18.244 2H21.5l-7.19 8.21L22.5 22h-6.59l-5.16-6.75L4.84 22H1.58l7.69-8.78L1.5 2h6.75l4.66 6.17L18.244 2Zm-1.16 18h1.81L7.01 3.9H5.06L17.084 20Z" />
                     </svg>
                   </a>
@@ -293,6 +327,13 @@ export function ContactMain() {
                     onSubmit={handleSubmit}
                     className="mt-8 rounded-[1.5rem] border border-white/10 bg-white/95 p-6 text-foreground backdrop-blur sm:p-8"
                   >
+                    {errorMessage && (
+                      <div className="mb-5 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                        <AlertCircle className="h-5 w-5 shrink-0 text-red-500" />
+                        <span>{errorMessage}</span>
+                      </div>
+                    )}
+
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       <Field
                         label={t("contact.form.fullName")}
@@ -304,7 +345,10 @@ export function ContactMain() {
                         name="company"
                         required
                       />
-                      <Field label={t("contact.form.jobTitle")} name="jobTitle" />
+                      <Field
+                        label={t("contact.form.jobTitle")}
+                        name="jobTitle"
+                      />
                       <Field
                         label={t("contact.form.email")}
                         name="email"
@@ -316,14 +360,24 @@ export function ContactMain() {
                         name="phone"
                         type="tel"
                       />
-                      <Field label={t("contact.form.country")} name="country" />
-                      <Field label={t("contact.form.farmName")} name="farmName" />
+                      <Field
+                        label={t("contact.form.country")}
+                        name="country"
+                      />
+                      <Field
+                        label={t("contact.form.farmName")}
+                        name="farmName"
+                      />
 
                       <label className="block">
                         <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {t("contact.form.farmType")}
                         </span>
-                        <select name="farmType" className={fieldClass} defaultValue="">
+                        <select
+                          name="farmType"
+                          className={fieldClass}
+                          defaultValue=""
+                        >
                           <option value="" disabled>
                             {t("contact.form.farmTypePlaceholder")}
                           </option>
@@ -339,7 +393,11 @@ export function ContactMain() {
                         <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {t("contact.form.houses")}
                         </span>
-                        <select name="houses" className={fieldClass} defaultValue="">
+                        <select
+                          name="houses"
+                          className={fieldClass}
+                          defaultValue=""
+                        >
                           <option value="" disabled>
                             {t("contact.form.housesPlaceholder")}
                           </option>
@@ -376,7 +434,7 @@ export function ContactMain() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition-transform hover:scale-[1.02] disabled:opacity-70"
+                      className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition-transform hover:scale-[1.02] disabled:opacity-70 cursor-pointer disabled:cursor-not-allowed"
                     >
                       {loading
                         ? t("contact.form.submitting")
@@ -516,12 +574,7 @@ export function ContactCTA() {
             {t("contact.cta.primary")}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </button>
-          <Link
-            to="/pricing"
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
-          >
-            {t("contact.cta.secondary")}
-          </Link>
+      
         </div>
       </Reveal>
       <DemoModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} />
