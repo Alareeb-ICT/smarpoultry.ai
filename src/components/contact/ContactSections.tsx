@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import React, { useState } from "react";
-=======
 import { useState, useId, FormEvent } from "react";
->>>>>>> personal/main
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
@@ -13,32 +9,20 @@ import {
   Globe,
   Clock,
   Linkedin,
-<<<<<<< HEAD
-=======
   Facebook,
->>>>>>> personal/main
   Send,
   CheckCircle2,
   PlayCircle,
   Wrench,
   Rocket,
   LifeBuoy,
-<<<<<<< HEAD
-  Facebook,
-  AlertCircle,
-=======
   Loader2,
   LucideIcon,
->>>>>>> personal/main
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { DemoModal } from "@/components/home/DemoModal";
 import { Reveal, SectionHeading } from "@/components/solutions/Reveal";
-<<<<<<< HEAD
-import { handleFormSubmission } from "@/utils/formHandler";
-=======
 import { submitHelpdeskTicket } from "@/utils/helpdesk";
->>>>>>> personal/main
 
 /* ---------------------------------- Hero --------------------------------- */
 
@@ -162,41 +146,6 @@ export function ContactMain() {
   const { t } = useTranslation();
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-<<<<<<< HEAD
-  const [errorMessage, setErrorMessage] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    setErrorMessage("");
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    const payload = {
-      fullName: (formData.get("fullName") as string) || "",
-      company: (formData.get("company") as string) || "",
-      jobTitle: (formData.get("jobTitle") as string) || "",
-      email: (formData.get("email") as string) || "",
-      phone: (formData.get("phone") as string) || "",
-      country: (formData.get("country") as string) || "",
-      farmName: (formData.get("farmName") as string) || "",
-      farmType: (formData.get("farmType") as string) || "",
-      houses: (formData.get("houses") as string) || "",
-      message: (formData.get("message") as string) || "",
-      isDemoRequest: formData.get("demo") === "on",
-    };
-
-    try {
-      await handleFormSubmission({ data: payload });
-      setSubmitted(true);
-    } catch (error: unknown) {
-      const err = error as Error;
-      console.error("Failed to send message:", err);
-      setErrorMessage(
-        err.message || "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى."
-      );
-=======
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const farmTypeId = useId();
@@ -235,7 +184,6 @@ export function ContactMain() {
     } catch (error: any) {
       console.error("Submission failed:", error);
       setErrorMessage(error?.message || "حدث خطأ غير متوقع أثناء إرسال البيانات");
->>>>>>> personal/main
     } finally {
       setLoading(false);
     }
@@ -331,15 +279,9 @@ export function ContactMain() {
                   <a
                     href="https://x.com/SmartPoultryAi"
                     target="_blank"
-<<<<<<< HEAD
-                    rel="noreferrer"
-                    aria-label="X (formerly Twitter)"
-                    className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-primary-foreground"
-=======
                     rel="noopener noreferrer"
                     aria-label="X (Twitter)"
                     className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
->>>>>>> personal/main
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -396,14 +338,8 @@ export function ContactMain() {
                     className="mt-8 rounded-[1.5rem] border border-white/10 bg-white/95 p-6 text-foreground backdrop-blur sm:p-8"
                   >
                     {errorMessage && (
-<<<<<<< HEAD
-                      <div className="mb-5 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-                        <AlertCircle className="h-5 w-5 shrink-0 text-red-500" />
-                        <span>{errorMessage}</span>
-=======
                       <div className="mb-6 rounded-2xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
                         {errorMessage}
->>>>>>> personal/main
                       </div>
                     )}
 
@@ -445,17 +381,8 @@ export function ContactMain() {
                       <div className="block">
                         <label htmlFor={farmTypeId} className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {t("contact.form.farmType")}
-<<<<<<< HEAD
-                        </span>
-                        <select
-                          name="farmType"
-                          className={fieldClass}
-                          defaultValue=""
-                        >
-=======
                         </label>
                         <select id={farmTypeId} name="farmType" className={fieldClass} defaultValue="">
->>>>>>> personal/main
                           <option value="" disabled>
                             {t("contact.form.farmTypePlaceholder")}
                           </option>
@@ -470,17 +397,8 @@ export function ContactMain() {
                       <div className="block">
                         <label htmlFor={housesId} className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                           {t("contact.form.houses")}
-<<<<<<< HEAD
-                        </span>
-                        <select
-                          name="houses"
-                          className={fieldClass}
-                          defaultValue=""
-                        >
-=======
                         </label>
                         <select id={housesId} name="houses" className={fieldClass} defaultValue="">
->>>>>>> personal/main
                           <option value="" disabled>
                             {t("contact.form.housesPlaceholder")}
                           </option>
@@ -537,11 +455,7 @@ export function ContactMain() {
                     <button
                       type="submit"
                       disabled={loading}
-<<<<<<< HEAD
-                      className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition-transform hover:scale-[1.02] disabled:opacity-70 cursor-pointer disabled:cursor-not-allowed"
-=======
                       className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
->>>>>>> personal/main
                     >
                       {loading ? (
                         <>
@@ -695,8 +609,6 @@ export function ContactCTA() {
       <DemoModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} />
     </section>
   );
-<<<<<<< HEAD
-=======
 }
 
 /* ----------------------------- Default Page Export ---------------------------- */
@@ -711,5 +623,4 @@ export default function ContactPage() {
       <ContactCTA />
     </main>
   );
->>>>>>> personal/main
 }

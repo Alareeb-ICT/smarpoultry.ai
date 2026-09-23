@@ -14,5 +14,14 @@ export default defineConfig({
       strictPort: true,
       allowedHosts: ["smartpoultry.ai"],
     },
+    // إخفاء حزمة xmlrpc من معالجة SSR في Vite / Rolldown
+    ssr: {
+      external: ["xmlrpc"],
+    },
+    build: {
+      rolldownOptions: {
+        external: ["xmlrpc"],
+      },
+    },
   },
 });

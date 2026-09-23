@@ -30,11 +30,7 @@ export function SiteHeader() {
     { label: t("header.solutions"), to: "/solutions" },
     { label: t("header.resources"), to: "/resources" },
     { label: t("header.successStories"), to: "/success-stories" },
-<<<<<<< HEAD
-    //{ label: t("header.pricing"), to: "/pricing" },
-=======
     { label: t("header.pricing"), to: "/pricing" },
->>>>>>> personal/main
     { label: t("header.contact"), to: "/contact" },
   ];
 

@@ -1,12 +1,7 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-<<<<<<< HEAD
-import { X, Send, CheckCircle2, AlertCircle } from "lucide-react";
-import { handleFormSubmission } from "@/utils/formHandler";
-=======
 import { X, Send, CheckCircle2 } from "lucide-react";
 import { submitCrmLead } from "@/utils/crm"; // الاستيراد من src/utils/crm.ts
->>>>>>> personal/main
 
 type DemoModalProps = {
   isOpen: boolean;
@@ -26,22 +21,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-<<<<<<< HEAD
-  const [errorMessage, setErrorMessage] = useState("");
-
-  // إغلاق النافذة عبر زر Escape
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        handleResetAndClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
-=======
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
->>>>>>> personal/main
 
   if (!isOpen) return null;
 
@@ -54,27 +34,6 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-<<<<<<< HEAD
-    setErrorMessage("");
-
-    const payload = {
-      fullName: formData.fullName,
-      company: formData.company,
-      phone: formData.phone,
-      email: formData.email,
-      message: formData.notes,
-      isDemoRequest: true,
-    };
-
-    try {
-      await handleFormSubmission({ data: payload });
-      setIsSubmitted(true);
-    } catch (error: any) {
-      console.error("Failed to send demo request:", error);
-      setErrorMessage(
-        error.message || "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى."
-      );
-=======
     setErrorMessage(null);
 
     try {
@@ -88,7 +47,6 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
     } catch (error: any) {
       console.error("Odoo CRM submission error:", error);
       setErrorMessage(error.message || "حدث خطأ أثناء إرسال البيانات، يرجى المحاولة لاحقاً.");
->>>>>>> personal/main
     } finally {
       setLoading(false);
     }
@@ -96,11 +54,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
 
   const handleResetAndClose = () => {
     setIsSubmitted(false);
-<<<<<<< HEAD
-    setErrorMessage("");
-=======
     setErrorMessage(null);
->>>>>>> personal/main
     setFormData({ fullName: "", company: "", phone: "", email: "", notes: "" });
     onClose();
   };
@@ -140,17 +94,6 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-<<<<<<< HEAD
-              {errorMessage && (
-                <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
-                  <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
-                  <span>{errorMessage}</span>
-                </div>
-              )}
-
-              {/* الاسم الكامل */}
-=======
->>>>>>> personal/main
               <div>
                 <label className="block text-xs font-medium mb-1 text-white/80">{t("demoModal.fullName")}</label>
                 <input
