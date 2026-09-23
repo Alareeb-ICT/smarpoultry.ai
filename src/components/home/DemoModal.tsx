@@ -1,7 +1,12 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+<<<<<<< HEAD
 import { X, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { handleFormSubmission } from "@/utils/formHandler";
+=======
+import { X, Send, CheckCircle2 } from "lucide-react";
+import { submitCrmLead } from "@/utils/crm"; // الاستيراد من src/utils/crm.ts
+>>>>>>> personal/main
 
 type DemoModalProps = {
   isOpen: boolean;
@@ -21,6 +26,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+<<<<<<< HEAD
   const [errorMessage, setErrorMessage] = useState("");
 
   // إغلاق النافذة عبر زر Escape
@@ -33,6 +39,9 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
+=======
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+>>>>>>> personal/main
 
   if (!isOpen) return null;
 
@@ -45,6 +54,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+<<<<<<< HEAD
     setErrorMessage("");
 
     const payload = {
@@ -64,6 +74,21 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
       setErrorMessage(
         error.message || "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى."
       );
+=======
+    setErrorMessage(null);
+
+    try {
+      const response = await submitCrmLead({
+        data: formData,
+      });
+
+      if (response.success) {
+        setIsSubmitted(true);
+      }
+    } catch (error: any) {
+      console.error("Odoo CRM submission error:", error);
+      setErrorMessage(error.message || "حدث خطأ أثناء إرسال البيانات، يرجى المحاولة لاحقاً.");
+>>>>>>> personal/main
     } finally {
       setLoading(false);
     }
@@ -71,7 +96,11 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
 
   const handleResetAndClose = () => {
     setIsSubmitted(false);
+<<<<<<< HEAD
     setErrorMessage("");
+=======
+    setErrorMessage(null);
+>>>>>>> personal/main
     setFormData({ fullName: "", company: "", phone: "", email: "", notes: "" });
     onClose();
   };
@@ -89,15 +118,11 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
         </button>
 
         {isSubmitted ? (
-          /* رسالة النجاح بعد الإرسال */
+          /* واجهة النجاح */
           <div className="py-8 text-center flex flex-col items-center justify-center space-y-4">
             <CheckCircle2 className="h-16 w-16 text-highlight animate-bounce" />
-            <h3 className="text-2xl font-bold">
-              {t("demoModal.successTitle")}
-            </h3>
-            <p className="text-white/70 max-w-xs text-sm">
-              {t("demoModal.successDesc")}
-            </p>
+            <h3 className="text-2xl font-bold">{t("demoModal.successTitle")}</h3>
+            <p className="text-white/70 max-w-xs text-sm">{t("demoModal.successDesc")}</p>
             <button
               onClick={handleResetAndClose}
               type="button"
@@ -107,18 +132,15 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
             </button>
           </div>
         ) : (
-          /* النموذج الرئيسي */
+          /* النموذج */
           <>
             <div className="mb-6">
-              <h3 className="text-2xl font-bold tracking-tight">
-                {t("demoModal.title")}
-              </h3>
-              <p className="mt-1 text-xs text-white/70">
-                {t("demoModal.subtitle")}
-              </p>
+              <h3 className="text-2xl font-bold tracking-tight">{t("demoModal.title")}</h3>
+              <p className="mt-1 text-xs text-white/70">{t("demoModal.subtitle")}</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+<<<<<<< HEAD
               {errorMessage && (
                 <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
                   <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
@@ -127,10 +149,10 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
               )}
 
               {/* الاسم الكامل */}
+=======
+>>>>>>> personal/main
               <div>
-                <label className="block text-xs font-medium mb-1 text-white/80">
-                  {t("demoModal.fullName")}
-                </label>
+                <label className="block text-xs font-medium mb-1 text-white/80">{t("demoModal.fullName")}</label>
                 <input
                   type="text"
                   name="fullName"
@@ -142,11 +164,8 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
                 />
               </div>
 
-              {/* اسم الشركة */}
               <div>
-                <label className="block text-xs font-medium mb-1 text-white/80">
-                  {t("demoModal.company")}
-                </label>
+                <label className="block text-xs font-medium mb-1 text-white/80">{t("demoModal.company")}</label>
                 <input
                   type="text"
                   name="company"
@@ -159,11 +178,8 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* رقم الهاتف */}
                 <div>
-                  <label className="block text-xs font-medium mb-1 text-white/80">
-                    {t("demoModal.phone")}
-                  </label>
+                  <label className="block text-xs font-medium mb-1 text-white/80">{t("demoModal.phone")}</label>
                   <input
                     type="tel"
                     name="phone"
@@ -175,11 +191,8 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
                   />
                 </div>
 
-                {/* البريد الإلكتروني */}
                 <div>
-                  <label className="block text-xs font-medium mb-1 text-white/80">
-                    {t("demoModal.email")}
-                  </label>
+                  <label className="block text-xs font-medium mb-1 text-white/80">{t("demoModal.email")}</label>
                   <input
                     type="email"
                     name="email"
@@ -192,11 +205,8 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
                 </div>
               </div>
 
-              {/* ملاحظات إضافية */}
               <div>
-                <label className="block text-xs font-medium mb-1 text-white/80">
-                  {t("demoModal.notes")}
-                </label>
+                <label className="block text-xs font-medium mb-1 text-white/80">{t("demoModal.notes")}</label>
                 <textarea
                   name="notes"
                   rows={3}
@@ -207,7 +217,8 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
                 />
               </div>
 
-              {/* زر الإرسال */}
+              {errorMessage && <p className="text-xs text-red-400 text-center">{errorMessage}</p>}
+
               <button
                 type="submit"
                 disabled={loading}
