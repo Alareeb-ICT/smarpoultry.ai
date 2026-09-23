@@ -2,13 +2,39 @@
   "header": {
     "home": "Home",
     "solutions": "Solutions",
+    "resources": "Resources & Downloads",
+    "successStories": "Success Stories",
     "caseStudies": "Case Studies",
     "pricing": "Pricing",
     "contact": "Contact Us",
-    "demo": "Request a Demo",
-    "successStories": "Success Stories"
+    "demo": "Request a Demo"
   },
-  "hero": {
+  "resources": {
+    "title": "Resource & Download Center",
+    "subtitle": "Download our company profile and technical guides to explore SmartPoultry.ai solutions",
+    "searchPlaceholder": "Search documents...",
+    "noResults": "No documents match your search criteria.",
+    "download": "Download",
+    "updatedAt": "Updated",
+    "categories": {
+      "all": "All",
+      "company": "Company",
+      "solutions": "Solutions",
+      "technical": "Technical",
+      "brochures": "Brochures"
+    },
+    "items": {
+      "companyProfile": {
+        "title": "SmartPoultry.ai - Company Profile",
+        "description": "Comprehensive company overview and innovative AI-driven poultry management solutions."
+      },
+      "lorawanGuide": {
+        "title": "LoRaWAN Farm Deployment Guide",
+        "description": "Detailed technical guide for deploying IoT sensors, cameras, and poultry house connectivity via LoRaWAN."
+      }
+    }
+  },
+    "hero": {
     "badge": "Enterprise SaaS · Built by Alareeb ICT",
     "titleLead": "Increase Farm Profitability with",
     "titleHighlight": "AI-Powered",

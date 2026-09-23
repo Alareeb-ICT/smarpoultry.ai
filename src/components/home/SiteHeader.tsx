@@ -24,15 +24,15 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // 2️⃣ تعديل المسارات: توجيه الرئيسية والـ Hash إلى "/" وتحديد الـ Hash بشكل منفصل
+  // 2️⃣ تعديل المسارات: إضافة صفحة الموارد والتحميلات (/resources)
   const nav = [
     { label: t("header.home"), to: "/", hash: "top" },
     { label: t("header.solutions"), to: "/solutions" },
+    { label: t("header.resources"), to: "/resources" },
     { label: t("header.successStories"), to: "/success-stories" },
-    //{ label: t("header.pricing"), to: "/pricing" }//,
+    //{ label: t("header.pricing"), to: "/pricing" },
     { label: t("header.contact"), to: "/contact" },
   ];
-
 
   return (
     <>
@@ -57,7 +57,7 @@ export function SiteHeader() {
           <nav className="hidden items-center gap-8 md:flex">
             {nav.map((item) => (
               <Link
-                key={item.label}
+                key={item.to}
                 to={item.to}
                 hash={item.hash}
                 activeOptions={{ exact: item.to === "/" }}
@@ -76,7 +76,6 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-
 
           {/* Right Side */}
           <div className="flex items-center gap-3">
@@ -166,7 +165,7 @@ export function SiteHeader() {
             <nav className="flex flex-col gap-1">
               {nav.map((item) => (
                 <Link
-                  key={item.label}
+                  key={item.to}
                   to={item.to}
                   hash={item.hash}
                   onClick={() => setIsMenuOpen(false)}
