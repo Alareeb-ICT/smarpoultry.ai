@@ -62,7 +62,7 @@ export function ContactHero() {
             <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </button>
           <a
-            href="mailto:sales@alareeb.com"
+            href="mailto:info@smartpoultary.ai"
             className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
           >
             {t("contact.hero.secondary")}
@@ -232,13 +232,13 @@ export function ContactMain() {
                   icon={Mail}
                   label={t("contact.info.sales")}
                   value={t("contact.info.salesValue")}
-                  href="mailto:sales@alareeb.com"
+                  href="mailto:info@smartpoultary.ai"
                 />
                 <InfoRow
                   icon={LifeBuoy}
                   label={t("contact.info.support")}
                   value={t("contact.info.supportValue")}
-                  href="mailto:support@alareeb.com"
+                  href="mailto:info@smartpoultary.ai"
                 />
                 <InfoRow
                   icon={Globe}
@@ -283,7 +283,12 @@ export function ContactMain() {
                     aria-label="X (Twitter)"
                     className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   >
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-4 w-4"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
                       <path d="M18.244 2H21.5l-7.19 8.21L22.5 22h-6.59l-5.16-6.75L4.84 22H1.58l7.69-8.78L1.5 2h6.75l4.66 6.17L18.244 2Zm-1.16 18h1.81L7.01 3.9H5.06L17.084 20Z" />
                     </svg>
                   </a>
@@ -349,7 +354,10 @@ export function ContactMain() {
                         name="company"
                         required
                       />
-                      <Field label={t("contact.form.jobTitle")} name="jobTitle" />
+                      <Field
+                        label={t("contact.form.jobTitle")}
+                        name="jobTitle"
+                      />
                       <Field
                         label={t("contact.form.email")}
                         name="email"
@@ -361,8 +369,14 @@ export function ContactMain() {
                         name="phone"
                         type="tel"
                       />
-                      <Field label={t("contact.form.country")} name="country" />
-                      <Field label={t("contact.form.farmName")} name="farmName" />
+                      <Field
+                        label={t("contact.form.country")}
+                        name="country"
+                      />
+                      <Field
+                        label={t("contact.form.farmName")}
+                        name="farmName"
+                      />
 
                       <div className="block">
                         <label htmlFor={farmTypeId} className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
@@ -589,12 +603,7 @@ export function ContactCTA() {
             {t("contact.cta.primary")}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </button>
-          <Link
-            to="/pricing"
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
-          >
-            {t("contact.cta.secondary")}
-          </Link>
+      
         </div>
       </Reveal>
       <DemoModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} />

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { X, Send, CheckCircle2 } from "lucide-react";
 import { submitCrmLead } from "@/utils/crm"; // الاستيراد من src/utils/crm.ts
@@ -25,7 +25,9 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
 
   if (!isOpen) return null;
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -60,10 +62,10 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
       <div className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-white/20 bg-brand-deep/95 p-6 sm:p-8 shadow-2xl backdrop-blur-xl text-white">
-        
         {/* زر الإغلاق */}
         <button
           onClick={handleResetAndClose}
+          type="button"
           className="absolute top-5 right-5 text-white/60 hover:text-white transition-colors rtl:right-auto rtl:left-5"
         >
           <X className="h-6 w-6" />
@@ -77,6 +79,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
             <p className="text-white/70 max-w-xs text-sm">{t("demoModal.successDesc")}</p>
             <button
               onClick={handleResetAndClose}
+              type="button"
               className="mt-4 rounded-full bg-highlight px-6 py-2.5 text-sm font-semibold text-brand-deep transition-transform hover:scale-105"
             >
               {t("demoModal.close")}
@@ -162,7 +165,7 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-highlight py-3 text-sm font-semibold text-brand-deep transition-all hover:scale-[1.01] hover:shadow-glow disabled:opacity-50"
+                className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-highlight py-3 text-sm font-semibold text-brand-deep transition-all hover:scale-[1.01] hover:shadow-glow disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <span>{t("demoModal.sending")}</span>
