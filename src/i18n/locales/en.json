@@ -2,7 +2,7 @@
   "header": {
     "home": "Home",
     "solutions": "Solutions",
-    "resources": "Resources & Downloads",
+    "resources": "Resources",
     "successStories": "Success Stories",
     "caseStudies": "Case Studies",
     "pricing": "Pricing",
@@ -10,31 +10,64 @@
     "demo": "Request a Demo"
   },
   "resources": {
-    "title": "Resource & Download Center",
-    "subtitle": "Download our company profile and technical guides to explore SmartPoultry.ai solutions",
-    "searchPlaceholder": "Search documents...",
-    "noResults": "No documents match your search criteria.",
-    "download": "Download",
-    "updatedAt": "Updated",
-    "categories": {
-      "all": "All",
-      "company": "Company",
-      "solutions": "Solutions",
-      "technical": "Technical",
-      "brochures": "Brochures"
+    "hero": {
+      "eyebrow": "Resources",
+      "title": "Explore Smart Poultry",
+      "subtitle": "Discover how Smart Poultry combines AI, IoT, Computer Vision, and operational intelligence to transform poultry production."
     },
-    "items": {
-      "companyProfile": {
-        "title": "SmartPoultry.ai - Company Profile",
-        "description": "Comprehensive company overview and innovative AI-driven poultry management solutions."
+    "video": {
+      "eyebrow": "Featured Video",
+      "title": "See Smart Poultry in Action",
+      "subtitle": "See how Smart Poultry connects farm data, sensors, computer vision, and AI-driven insights into one intelligent operating platform.",
+      "iframeTitle": "Smart Poultry product video",
+      "placeholderTitle": "Product video coming soon",
+      "placeholderHint": "The featured video will appear here once it is published.",
+      "tags": [
+        "AI",
+        "IoT",
+        "Computer Vision",
+        "Power BI",
+        "Farm Operations"
+      ]
+    },
+    "story": {
+      "eyebrow": "Proven in the Field",
+      "title": "From Proof of Concept to Commercial Deployment",
+      "subtitle": "Discover how Smart Poultry progressed from a 4-house pilot to a 16-house commercial deployment across two poultry farms.",
+      "docLabel": "Success Story",
+      "metrics": {
+        "pilot": "Houses — Initial Pilot",
+        "commercial": "Houses — Commercial Deployment",
+        "farms": "Farms",
+        "cycles": "Completed Production Cycles",
+        "months": "Months of Live Operation"
       },
-      "lorawanGuide": {
-        "title": "LoRaWAN Farm Deployment Guide",
-        "description": "Detailed technical guide for deploying IoT sensors, cameras, and poultry house connectivity via LoRaWAN."
-      }
+      "mortality": "~15% observed mortality reduction",
+      "mortalityNote": "Observed across five completed cycles. Results vary by farm and operating conditions.",
+      "readEn": "Read Success Story — English",
+      "readAr": "اقرأ قصة النجاح — العربية"
+    },
+    "brief": {
+      "eyebrow": "Understand the Platform",
+      "title": "Explore the Smart Poultry Technology",
+      "subtitle": "Get a concise overview of the Smart Poultry Cognitive Enterprise System, its technology architecture, capabilities, and operational intelligence.",
+      "cardTitle": "Smart Poultry Technology Solution Brief",
+      "cardDesc": "Architecture, AI and IoT capabilities, and operational intelligence in one concise document.",
+      "editionEn": "English Edition",
+      "editionAr": "النسخة العربية",
+      "downloadEn": "Download PDF",
+      "downloadAr": "تحميل PDF"
+    },
+    "comingSoon": "Document coming soon",
+    "cta": {
+      "eyebrow": "Ready to Explore Smart Poultry?",
+      "title": "See What Smart Poultry Can Do for Your Farm",
+      "subtitle": "Talk to our team about deploying Smart Poultry across your poultry operation.",
+      "primary": "Request a Demo",
+      "secondary": "Contact Us"
     }
   },
-    "hero": {
+  "hero": {
     "badge": "Enterprise SaaS · Built by Alareeb ICT",
     "titleLead": "Increase Farm Profitability with",
     "titleHighlight": "AI-Powered",
@@ -1285,7 +1318,7 @@
         "1": "Medium",
         "2": "High",
         "3": "Urgent"
-    },
+      },
       "houses": "Number of Poultry Houses",
       "housesPlaceholder": "Select range",
       "message": "Message",
