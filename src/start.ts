@@ -1,7 +1,12 @@
-import { createStart, createMiddleware } from "@tanstack/react-start";
-
+import { createStart, createMiddleware, createCsrfMiddleware } from "@tanstack/react-start";
 import { renderErrorPage } from "./lib/error-page";
 
+// middleware لحماية Server Functions من هجمات CSRF
+const csrfMiddleware = createCsrfMiddleware({
+  filter: (ctx) => ctx.handlerType === "serverFn",
+});
+
+// middleware للتعامل مع الأخطاء
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
     return await next();
@@ -18,5 +23,5 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware],
+  requestMiddleware: [csrfMiddleware, errorMiddleware],
 }));

@@ -2,11 +2,70 @@
   "header": {
     "home": "Home",
     "solutions": "Solutions",
+    "resources": "Resources",
+    "successStories": "Success Stories",
     "caseStudies": "Case Studies",
     "pricing": "Pricing",
     "contact": "Contact Us",
-    "demo": "Request a Demo",
-    "successStories": "Success Stories"
+    "demo": "Request a Demo"
+  },
+  "resources": {
+    "hero": {
+      "eyebrow": "Resources",
+      "title": "Explore Smart Poultry",
+      "subtitle": "Discover how Smart Poultry combines AI, IoT, Computer Vision, and operational intelligence to transform poultry production."
+    },
+    "video": {
+      "eyebrow": "Featured Video",
+      "title": "See Smart Poultry in Action",
+      "subtitle": "See how Smart Poultry connects farm data, sensors, computer vision, and AI-driven insights into one intelligent operating platform.",
+      "iframeTitle": "Smart Poultry product video",
+      "placeholderTitle": "Product video coming soon",
+      "placeholderHint": "The featured video will appear here once it is published.",
+      "tags": [
+        "AI",
+        "IoT",
+        "Computer Vision",
+        "Power BI",
+        "Farm Operations"
+      ]
+    },
+    "story": {
+      "eyebrow": "Proven in the Field",
+      "title": "From Proof of Concept to Commercial Deployment",
+      "subtitle": "Discover how Smart Poultry progressed from a 4-house pilot to a 16-house commercial deployment across two poultry farms.",
+      "docLabel": "Success Story",
+      "metrics": {
+        "pilot": "Houses — Initial Pilot",
+        "commercial": "Houses — Commercial Deployment",
+        "farms": "Farms",
+        "cycles": "Completed Production Cycles",
+        "months": "Months of Live Operation"
+      },
+      "mortality": "~15% observed mortality reduction",
+      "mortalityNote": "Observed across five completed cycles. Results vary by farm and operating conditions.",
+      "readEn": "Read Success Story — English",
+      "readAr": "اقرأ قصة النجاح — العربية"
+    },
+    "brief": {
+      "eyebrow": "Understand the Platform",
+      "title": "Explore the Smart Poultry Technology",
+      "subtitle": "Get a concise overview of the Smart Poultry Cognitive Enterprise System, its technology architecture, capabilities, and operational intelligence.",
+      "cardTitle": "Smart Poultry Technology Solution Brief",
+      "cardDesc": "Architecture, AI and IoT capabilities, and operational intelligence in one concise document.",
+      "editionEn": "English Edition",
+      "editionAr": "النسخة العربية",
+      "downloadEn": "Download PDF",
+      "downloadAr": "تحميل PDF"
+    },
+    "comingSoon": "Document coming soon",
+    "cta": {
+      "eyebrow": "Ready to Explore Smart Poultry?",
+      "title": "See What Smart Poultry Can Do for Your Farm",
+      "subtitle": "Talk to our team about deploying Smart Poultry across your poultry operation.",
+      "primary": "Request a Demo",
+      "secondary": "Contact Us"
+    }
   },
   "hero": {
     "badge": "Enterprise SaaS · Built by Alareeb ICT",
@@ -1032,11 +1091,46 @@
       "primary": "Request Proposal",
       "secondary": "Book a Demo"
     },
+    "calculator": {
+      "eyebrow": "TECHNOLOGY COST ESTIMATOR",
+      "title": "Understand Your Technology Cost Per Bird",
+      "description": "Estimate the cost of running Smart Poultry across your operation based on the number of houses, birds per house, and production cycles.",
+      "supportingText": "See how subscription scale and infrastructure investment translate into a simple cost per bird.",
+      "subtitle": "See how your farm size and production volume affect the technology cost per bird.",
+      "houses": "Number of Houses",
+      "birdsPerHouse": "Birds per House / Cycle",
+      "cyclesPerYear": "Production Cycles / Year",
+      "starter": "Starter",
+      "sarSymbol": "SAR",
+      "growth": "Growth",
+      "enterprise": "Enterprise",
+      "costPerBirdTitle": "Smart Poultry Technology Cost",
+      "halalaUnit": "Halala / Bird",
+      "sarUnit": "SAR {{sar}} / Bird",
+      "subscription": "Subscription",
+      "depreciation": "Infrastructure Depreciation",
+      "farmSummary": {
+        "title": "Your Farm",
+        "houses": "{{count}} Houses",
+        "birds": "{{count}} Birds / House",
+        "cycles": "{{count}} Cycles / Year",
+        "totalBirds": "{{count}}M Birds / Year"
+      },
+      "annualCost": {
+        "title": "Annual Cost Summary",
+        "subscription": "Annual Subscription",
+        "investment": "Infrastructure Investment",
+        "depreciation": "Annual Infrastructure Depreciation"
+      },
+      "scaleMessage": "As your operation scales, your Smart Poultry technology cost per bird decreases through volume-based subscription pricing.",
+      "howItWorks": "How is the Technology Cost Calculated?",
+      "disclaimer": "Infrastructure pricing is estimated based on an internal reference cost depreciated over 10 years for this calculator. Final infrastructure pricing depends on farm readiness, existing infrastructure, equipment requirements, connectivity, and installation scope."
+    },
     "plans": {
       "eyebrow": "Subscription Plans",
       "title": "Annual Enterprise Subscriptions",
       "subtitle": "Every plan includes the full Smart Poultry platform. The only difference is scale — and the larger your operation, the lower your per-house investment",
-      "perHouse": "Per House / Year",
+      "perHouse": "Per House / Month",
       "currency": "SAR",
       "cta": "Request Proposal",
       "featuresTitle": "Included in this plan",
@@ -1216,6 +1310,14 @@
         "layers": "Layers",
         "parentStock": "Parent Stock",
         "hatchery": "Hatchery"
+      },
+      "priority": "Priority",
+      "priorityPlaceholder": "Select priority level",
+      "priorities": {
+        "0": "Low",
+        "1": "Medium",
+        "2": "High",
+        "3": "Urgent"
       },
       "houses": "Number of Poultry Houses",
       "housesPlaceholder": "Select range",
