@@ -1,10 +1,14 @@
 /**
  * Single place to configure every Resources page asset.
  * - video: paste a standard YouTube URL (watch?v=, youtu.be/, or /embed/).
- * - PDFs: import files from src/assets and assign them here, e.g.
- *     import successStoryEnglish from "@/assets/SmartPoultry-Success-Story-English.pdf";
+ * - PDFs: asset pointer files live in src/assets/docs and are imported below.
  *   Leaving a value as null shows a polished "coming soon" state.
  */
+import successStoryEn from "@/assets/docs/SmartPoultry-Success-Story-English.pdf.asset.json";
+import successStoryAr from "@/assets/docs/SmartPoultry-Success-Story-Arabic.pdf.asset.json";
+import solutionBriefEn from "@/assets/docs/SmartPoultry-Solution-Brief-English.pdf.asset.json";
+import solutionBriefAr from "@/assets/docs/SmartPoultry-Solution-Brief-Arabic.pdf.asset.json";
+
 export const RESOURCES_VIDEO_PLACEHOLDER = "YOUR_YOUTUBE_URL_HERE";
 
 export const resources: {
@@ -12,9 +16,9 @@ export const resources: {
   successStory: { en: string | null; ar: string | null };
   solutionBrief: { en: string | null; ar: string | null };
 } = {
-  video: RESOURCES_VIDEO_PLACEHOLDER,
-  successStory: { en: null, ar: null },
-  solutionBrief: { en: null, ar: null },
+  video: "https://youtube.com/watch?v=G9fnvFSYzac",
+  successStory: { en: successStoryEn.url, ar: successStoryAr.url },
+  solutionBrief: { en: solutionBriefEn.url, ar: solutionBriefAr.url },
 };
 
 export function toYouTubeEmbed(url: string): string | null {
