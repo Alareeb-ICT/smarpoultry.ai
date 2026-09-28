@@ -131,7 +131,6 @@ function DocButton({ href, label, primary }: { href: string | null; label: strin
 export function SuccessStoryResource() {
   const { t } = useTranslation();
   const { current } = useLanguage();
-  const isAr = current === "ar";
   const metrics = [
     { v: "4", k: "pilot" },
     { v: "16", k: "commercial" },
@@ -157,7 +156,7 @@ export function SuccessStoryResource() {
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {metrics.map((m) => (
               <div key={m.k} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
-                <p className="text-2xl font-bold text-brand">{m.k === "farms" && isAr ? "" : m.v}</p>
+                <p className="text-2xl font-bold text-brand">{m.v}</p>
                 <p className="mt-1 text-xs leading-5 text-muted-foreground">{t(`resources.story.metrics.${m.k}`)}</p>
               </div>
             ))}
