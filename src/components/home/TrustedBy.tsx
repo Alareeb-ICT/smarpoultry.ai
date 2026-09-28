@@ -41,50 +41,10 @@ const NtdpLogo = () => (
   </svg>
 );
 
-const AlmaraiLogo = () => (
-  <svg viewBox="0 0 140 32" className="h-7 w-auto" aria-label="Almarai">
-    <path
-      d="M6 22 C10 10 18 10 22 22 M14 22 L14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
-    <text x="32" y="22" fontFamily="Anuphan, sans-serif" fontStyle="italic" fontWeight="700" fontSize="17" fill="currentColor">
-      Almarai
-    </text>
-  </svg>
-);
-
-const SadiaLogo = () => (
-  <svg viewBox="0 0 120 32" className="h-7 w-auto" aria-label="Sadia">
-    <ellipse cx="14" cy="16" rx="10" ry="8" fill="none" stroke="currentColor" strokeWidth="2" />
-    <circle cx="10" cy="14" r="1.6" fill="currentColor" />
-    <text x="30" y="22" fontFamily="Anuphan, sans-serif" fontWeight="800" fontSize="18" fill="currentColor" letterSpacing="0.5">
-      Sadia
-    </text>
-  </svg>
-);
-
-const ArascoLogo = () => (
-  <svg viewBox="0 0 140 32" className="h-7 w-auto" aria-label="ARASCO">
-    <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <path d="M6 22 L14 6 L22 22" />
-      <path d="M9 17 L19 17" />
-    </g>
-    <text x="30" y="21" fontFamily="Anuphan, sans-serif" fontWeight="800" fontSize="15" fill="currentColor" letterSpacing="2.5">
-      ARASCO
-    </text>
-  </svg>
-);
-
 const partners = [
   { name: "Microsoft", Logo: MicrosoftLogo },
   { name: "CAAPP", Logo: CaappLogo },
   { name: "NTDP", Logo: NtdpLogo },
-  { name: "Almarai", Logo: AlmaraiLogo },
-  { name: "Sadia", Logo: SadiaLogo },
-  { name: "ARASCO", Logo: ArascoLogo },
 ];
 
 export function TrustedBy() {
@@ -98,7 +58,7 @@ export function TrustedBy() {
 
         <div 
           dir="ltr" 
-          className="mt-10 grid grid-cols-2 items-center justify-items-center gap-x-8 gap-y-8 sm:grid-cols-3 lg:grid-cols-6"
+          className="mt-10 flex flex-wrap items-center justify-center gap-8 sm:gap-12 lg:gap-16"
         >
           {partners.map(({ name, Logo }) => (
             <div

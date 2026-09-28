@@ -6,6 +6,10 @@ import { DemoModal } from "@/components/home/DemoModal";
 import { Reveal, SectionHeading } from "@/components/solutions/Reveal";
 import { useLanguage } from "@/i18n/useLanguage";
 import { resources, toYouTubeEmbed } from "./resources.config";
+import successStoryCover from "@/assets/success-story-cover.png";
+import successStoryCoverAr from "@/assets/success-story-cover-ar.png";
+import solutionBriefCoverEn from "@/assets/solution-brief-cover-en.png";  
+import solutionBriefCoverAr from "@/assets/solution-brief-cover-ar.png";
 
 /* ---------------------------------- Hero --------------------------------- */
 
@@ -82,23 +86,52 @@ export function FeaturedVideo() {
 
 /* ---------------------------- Shared doc pieces --------------------------- */
 
-function DocCover({ label, title, lang }: { label: string; title: string; lang?: string }) {
+function DocCover({ 
+  label, 
+  title, 
+  lang, 
+  imageSrc 
+}: { 
+  label: string; 
+  title: string; 
+  lang?: string; 
+  imageSrc?: string; 
+}) {
   return (
-    <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-2xl bg-brand-deep p-8 text-white shadow-elevated ring-1 ring-border">
+    <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-3xl bg-brand-deep p-6 text-white shadow-elevated ring-1 ring-border sm:p-7 flex flex-col justify-between">
+      {/* خلفية التدرج والإضاءة */}
       <div aria-hidden className="absolute inset-0 opacity-80" style={{ backgroundImage: "var(--gradient-glow)" }} />
-      <div aria-hidden className="absolute -bottom-16 end-[-4rem] h-48 w-48 rounded-full bg-highlight/25 blur-3xl" />
-      <div className="relative flex h-full flex-col">
-        <span className="text-xs font-semibold uppercase tracking-[0.25em] text-highlight">{label}</span>
-        <p className="mt-4 text-2xl font-bold leading-snug">{title}</p>
-        <div className="mt-6 space-y-2">
-          {[80, 64, 72].map((w) => (
-            <div key={w} className="h-1.5 rounded-full bg-white/15" style={{ width: `${w}%` }} />
-          ))}
+      <div aria-hidden className="absolute -bottom-16 end-[-4rem] h-48 w-48 rounded-full bg-highlight/25 blur-3xl pointer-events-none" />
+
+      {/* الجزء العلوي: التصنيف والعنوان فقط */}
+      <div className="relative z-10">
+        <span className="text-xs font-semibold uppercase tracking-[0.25em] text-highlight">
+          {label}
+        </span>
+        <h3 className="mt-3 text-xl font-bold leading-snug sm:text-2xl">
+          {title}
+        </h3>
+      </div>
+
+      {/* منتصف الكارت: صورة الـ Thumbnail */}
+      {imageSrc && (
+        <div className="relative z-10 my-4 overflow-hidden rounded-xl border border-white/15 bg-black/20 shadow-md backdrop-blur-sm transition-transform hover:scale-[1.02]">
+          <img 
+            src={imageSrc} 
+            alt={title} 
+            className="w-full h-auto object-cover block"
+          />
         </div>
-        <div className="mt-auto flex items-center justify-between">
-          <span className="text-sm font-semibold">Smart Poultry</span>
-          {lang ? <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">{lang}</span> : <FileText className="h-6 w-6 text-highlight" />}
-        </div>
+      )}
+
+      {/* الجزء السفلي: اسم الشركة والأيقونة/اللغة */}
+      <div className="relative z-10 mt-auto flex items-center justify-between pt-2">
+        <span className="text-sm font-semibold tracking-wide">Smart Poultry</span>
+        {lang ? (
+          <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">{lang}</span>
+        ) : (
+          <FileText className="h-6 w-6 text-highlight" />
+        )}
       </div>
     </div>
   );
@@ -130,7 +163,11 @@ function DocButton({ href, label, primary }: { href: string | null; label: strin
 
 export function SuccessStoryResource() {
   const { t } = useTranslation();
-  const { current } = useLanguage();
+  const { current } = useLanguage(); // هذا المتغير يحتوي على اللغة الحالية ('ar' أو 'en')
+
+  // نحدد الصورة بحسب اللغة الحالية
+  const coverImage = current === "ar" ? successStoryCoverAr : successStoryCover;
+
   const metrics = [
     { v: "4", k: "pilot" },
     { v: "16", k: "commercial" },
@@ -138,6 +175,7 @@ export function SuccessStoryResource() {
     { v: "5", k: "cycles" },
     { v: "10+", k: "months" },
   ];
+
   const buttons = [
     { href: resources.successStory.en, label: t("resources.story.readEn"), lang: "en" },
     { href: resources.successStory.ar, label: t("resources.story.readAr"), lang: "ar" },
@@ -147,7 +185,12 @@ export function SuccessStoryResource() {
     <section className="bg-background py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         <Reveal>
-          <DocCover label={t("resources.story.docLabel")} title={t("resources.story.title")} />
+          {/* نمرر المتغير coverImage هنا */}
+          <DocCover 
+            label={t("resources.story.docLabel")} 
+            title={t("resources.story.title")} 
+            imageSrc={coverImage} 
+          />
         </Reveal>
         <Reveal delay={120}>
           <span className="text-xs font-semibold uppercase tracking-[0.25em] text-brand">{t("resources.story.eyebrow")}</span>
@@ -181,32 +224,76 @@ export function SuccessStoryResource() {
 
 /* ------------------------------ Solution brief ---------------------------- */
 
+/* ------------------------------ Solution brief ---------------------------- */
+
 export function SolutionBriefResource() {
   const { t } = useTranslation();
+
   const cards = [
-    { lang: "en", edition: t("resources.brief.editionEn"), cta: t("resources.brief.downloadEn"), href: resources.solutionBrief.en, tag: "EN" },
-    { lang: "ar", edition: t("resources.brief.editionAr"), cta: t("resources.brief.downloadAr"), href: resources.solutionBrief.ar, tag: "AR" },
+    { 
+      lang: "en", 
+      edition: t("resources.brief.editionEn"), 
+      cta: t("resources.brief.downloadEn"), 
+      href: resources.solutionBrief.en, 
+      tag: "EN",
+      cover: solutionBriefCoverEn,
+    },
+    { 
+      lang: "ar", 
+      edition: t("resources.brief.editionAr"), 
+      cta: t("resources.brief.downloadAr"), 
+      href: resources.solutionBrief.ar, 
+      tag: "AR",
+      cover: solutionBriefCoverAr,
+    },
   ];
+
   return (
     <section className="bg-muted/40 py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow={t("resources.brief.eyebrow")} title={t("resources.brief.title")} subtitle={t("resources.brief.subtitle")} />
+        <SectionHeading 
+          eyebrow={t("resources.brief.eyebrow")} 
+          title={t("resources.brief.title")} 
+          subtitle={t("resources.brief.subtitle")} 
+        />
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {cards.map((c, i) => (
             <Reveal key={c.lang} delay={i * 120}>
               <article className="group flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-brand/40 hover:shadow-elevated">
-                <div className="flex gap-5">
-                  <div className="relative flex h-28 w-20 shrink-0 flex-col justify-between overflow-hidden rounded-xl bg-brand-deep p-3 text-white">
-                    <div aria-hidden className="absolute inset-0 opacity-70" style={{ backgroundImage: "var(--gradient-glow)" }} />
-                    <FileText className="relative h-5 w-5 text-highlight" />
-                    <span className="relative text-xs font-bold">{c.tag}</span>
+                <div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
+                  {/* حاوية الـ Thumbnail المعدلة لتناسب الصورة بدون قص */}
+                  <div className="relative flex h-28 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-muted/20 shadow-sm">
+                    {c.cover ? (
+                      <img 
+                        src={c.cover} 
+                        alt={c.edition} 
+                        className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105" 
+                      />
+                    ) : (
+                      <>
+                        <div aria-hidden className="absolute inset-0 opacity-70" style={{ backgroundImage: "var(--gradient-glow)" }} />
+                        <div className="relative flex h-full w-full flex-col justify-between p-3 text-white">
+                          <FileText className="h-5 w-5 text-highlight" />
+                          <span className="text-xs font-bold">{c.tag}</span>
+                        </div>
+                      </>
+                    )}
                   </div>
-                  <div dir={c.lang === "ar" ? "rtl" : "ltr"} className="min-w-0">
-                    <span className="inline-flex rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">{c.edition}</span>
-                    <h3 className="mt-3 text-lg font-bold leading-snug text-foreground">{t("resources.brief.cardTitle")}</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{t("resources.brief.cardDesc")}</p>
+
+                  {/* نصوص الكارت */}
+                  <div dir={c.lang === "ar" ? "rtl" : "ltr"} className="min-w-0 flex-1">
+                    <span className="inline-flex rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
+                      {c.edition}
+                    </span>
+                    <h3 className="mt-3 text-lg font-bold leading-snug text-foreground">
+                      {t("resources.brief.cardTitle")}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      {t("resources.brief.cardDesc")}
+                    </p>
                   </div>
                 </div>
+
                 <div className="mt-6 border-t border-border pt-5">
                   <DocButton href={c.href} label={c.cta} primary={i === 0} />
                 </div>
