@@ -83,7 +83,7 @@ export function PricingPlans() {
   }) as string[];
 
   return (
-    <section id="plans" className="relative bg-background py-24">
+    <section id="plans" className="relative bg-background py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t("pricing.plans.eyebrow")}
@@ -236,7 +236,7 @@ export function InfrastructurePricing() {
   }) as string[];
 
   return (
-    <section className="relative bg-muted/40 py-24">
+    <section className="relative bg-muted/40 py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] bg-brand-deep p-8 text-white shadow-elevated lg:p-14">
@@ -333,7 +333,7 @@ export function IncludedChecklist() {
   }[];
 
   return (
-    <section className="relative bg-background py-24">
+    <section className="relative bg-background py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t("pricing.included.eyebrow")}
@@ -378,7 +378,7 @@ export function PricingFAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="relative bg-muted/40 py-24">
+    <section className="relative bg-muted/40 py-10">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <SectionHeading
           eyebrow={t("pricing.faq.eyebrow")}
@@ -435,7 +435,7 @@ export function PricingCTA() {
   const [demoOpen, setDemoOpen] = useState(false);
 
   return (
-    <section className="relative overflow-hidden bg-brand-deep py-24 text-white">
+    <section className="relative overflow-hidden bg-brand-deep py-10 text-white">
       <div
         aria-hidden
         className="absolute inset-0 opacity-60"
