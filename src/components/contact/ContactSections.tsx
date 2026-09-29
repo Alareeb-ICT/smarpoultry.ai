@@ -23,6 +23,7 @@ import { Link } from "@tanstack/react-router";
 import { DemoModal } from "@/components/home/DemoModal";
 import { Reveal, SectionHeading } from "@/components/solutions/Reveal";
 import { submitHelpdeskTicket } from "@/utils/helpdesk";
+import { handleFormSubmission } from "@/utils/formHandler";
 
 /* ---------------------------------- Hero --------------------------------- */
 
@@ -163,7 +164,7 @@ export function ContactMain() {
     const payload = Object.fromEntries(formData.entries());
 
     try {
-      await submitHelpdeskTicket({
+      const odooPromise = submitHelpdeskTicket({
         data: {
           fullName: payload.fullName as string,
           company: payload.company as string,
@@ -179,6 +180,43 @@ export function ContactMain() {
           demo: payload.demo === "on",
         },
       });
+
+      const emailPromise = handleFormSubmission({
+        data: {
+          fullName: payload.fullName as string,
+          company: payload.company as string,
+          jobTitle: payload.jobTitle as string,
+          email: payload.email as string,
+          phone: payload.phone as string,
+          country: payload.country as string,
+          farmName: payload.farmName as string,
+          farmType: payload.farmType as string,
+          houses: payload.houses as string,
+          message: payload.message as string,
+          isDemoRequest: payload.demo === "on",
+        },
+      });
+
+      const [odooResult, emailResult] = await Promise.allSettled([
+        odooPromise,
+        emailPromise,
+      ]);
+
+      if (odooResult.status === "rejected") {
+        console.error("Odoo Helpdesk failed:", odooResult.reason);
+      }
+
+      if (emailResult.status === "rejected") {
+        console.error("Automatic email failed:", emailResult.reason);
+      }
+
+      const atLeastOneSucceeded =
+        odooResult.status === "fulfilled" ||
+        emailResult.status === "fulfilled";
+
+      if (!atLeastOneSucceeded) {
+        throw new Error("تعذر إرسال الطلب حالياً، يرجى المحاولة مرة أخرى.");
+      }
 
       setSubmitted(true);
     } catch (error: any) {

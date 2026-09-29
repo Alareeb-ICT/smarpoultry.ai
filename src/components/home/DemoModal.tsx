@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { X, Send, CheckCircle2 } from "lucide-react";
 import { submitCrmLead } from "@/utils/crm"; // الاستيراد من src/utils/crm.ts
+import { handleFormSubmission } from "@/utils/formHandler";
 
 type DemoModalProps = {
   isOpen: boolean;
@@ -37,16 +38,46 @@ export function DemoModal({ isOpen, onClose }: DemoModalProps) {
     setErrorMessage(null);
 
     try {
-      const response = await submitCrmLead({
+      const odooPromise = submitCrmLead({
         data: formData,
       });
 
-      if (response.success) {
-        setIsSubmitted(true);
+      const emailPromise = handleFormSubmission({
+        data: {
+          fullName: formData.fullName,
+          company: formData.company,
+          phone: formData.phone,
+          email: formData.email,
+          message: formData.notes,
+          isDemoRequest: true,
+        },
+      });
+
+      const [odooResult, emailResult] = await Promise.allSettled([
+        odooPromise,
+        emailPromise,
+      ]);
+
+      if (odooResult.status === "rejected") {
+        console.error("Odoo CRM failed:", odooResult.reason);
       }
+
+      if (emailResult.status === "rejected") {
+        console.error("Automatic demo email failed:", emailResult.reason);
+      }
+
+      const atLeastOneSucceeded =
+        odooResult.status === "fulfilled" ||
+        emailResult.status === "fulfilled";
+
+      if (!atLeastOneSucceeded) {
+        throw new Error("تعذر إرسال طلب العرض حالياً، يرجى المحاولة مرة أخرى.");
+      }
+
+      setIsSubmitted(true);
     } catch (error: any) {
-      console.error("Odoo CRM submission error:", error);
-      setErrorMessage(error.message || "حدث خطأ أثناء إرسال البيانات، يرجى المحاولة لاحقاً.");
+      console.error("Demo submission failed:", error);
+      setErrorMessage(error?.message || "حدث خطأ أثناء إرسال البيانات، يرجى المحاولة لاحقاً.");
     } finally {
       setLoading(false);
     }
