@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import {
@@ -18,6 +18,12 @@ const DESCRIPTION =
   "Smart Poultry annual enterprise pricing from SAR 1,200 to SAR 1,600 per poultry house per year, plus transparent infrastructure guidance and everything included in every subscription.";
 
 export const Route = createFileRoute("/pricing")({
+  beforeLoad: () => {
+    throw redirect({
+      to: "/",
+    });
+  },
+
   head: () => ({
     meta: [
       { title: TITLE },
@@ -29,6 +35,7 @@ export const Route = createFileRoute("/pricing")({
     ],
     links: [{ rel: "canonical", href: "/pricing" }],
   }),
+
   component: PricingPage,
 });
 
@@ -36,6 +43,7 @@ function PricingPage() {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground selection:bg-brand selection:text-primary-foreground">
       <SiteHeader />
+
       <main>
         <PricingHero />
         <TechnologyCostCalculator />
@@ -45,6 +53,7 @@ function PricingPage() {
         <PricingFAQ />
         <PricingCTA />
       </main>
+
       <SiteFooter />
     </div>
   );
