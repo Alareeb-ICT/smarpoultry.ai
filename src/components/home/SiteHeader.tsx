@@ -28,7 +28,7 @@ export function SiteHeader() {
   const nav = [
     { label: t("header.home"), to: "/", hash: "top" },
     { label: t("header.solutions"), to: "/solutions" },
-    { label: t("header.pricing"), to: "/pricing" },
+    //{ label: t("header.pricing"), to: "/pricing" },
     { label: t("header.successStories"), to: "/success-stories" },
     { label: t("header.resources"), to: "/resources" },
     { label: t("header.contact"), to: "/contact" },
